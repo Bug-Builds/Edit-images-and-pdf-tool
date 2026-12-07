@@ -1000,7 +1000,7 @@ footer{background:#24243b;border-radius:28px 28px 0 0;margin:4px 25px 0;padding-
           <button type="button" class="hero-cta" data-go-library>Explore all tools <span aria-hidden="true">↗</span></button>
           <button type="button" class="hero-outline" data-open-tool="removebg"><span aria-hidden="true">✦</span> Try AI magic</button>
         </div>
-        <div class="hero-trust"><span><b>28</b> creative tools</span><i></i><span><b>100%</b> browser-based</span><i></i><span>No sign-up</span></div>
+        <div class="hero-trust"><span><b>29</b> creative tools</span><i></i><span><b>100%</b> browser-based</span><i></i><span>No sign-up</span></div>
       </div>
       <div class="hero-art" aria-label="Interactive example of a photo background being removed">
         <span class="art-doodle art-doodle-star">✳</span><span class="art-doodle art-doodle-ring"></span>
@@ -1060,7 +1060,7 @@ footer{background:#24243b;border-radius:28px 28px 0 0;margin:4px 25px 0;padding-
     </section>
 
     <section class="library-section" id="library-section">
-      <div class="library-head"><div><span class="section-eyebrow">THE FULL TOOLBOX</span><h2>Find your next favourite tool.</h2><p>Everything you need, in one happy place.</p></div><div class="library-stat"><span class="library-stat-number">28</span><span>TOOLS TO EXPLORE</span></div></div>
+      <div class="library-head"><div><span class="section-eyebrow">THE FULL TOOLBOX</span><h2>Find your next favourite tool.</h2><p>Everything you need, in one happy place.</p></div><div class="library-stat"><span class="library-stat-number">29</span><span>TOOLS TO EXPLORE</span></div></div>
       <div class="recent-panel" id="recentPanel" hidden><span class="recent-kicker">YOUR RECENT PICKS</span><div id="recentTools" class="recent-tools"></div></div>
       <div class="library-controls">
         <div class="mode-switch" aria-label="Choose tool type"><button class="mode-btn active" data-mode="image">✳ <span>Image tools</span></button><button class="mode-btn" data-mode="pdf">▤ <span>PDF tools</span></button></div>
@@ -1767,6 +1767,19 @@ footer{background:#24243b;border-radius:28px 28px 0 0;margin:4px 25px 0;padding-
     </div></div>
   </div>
 
+  <div class="tool-view" id="view-nykaaPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="nykaaPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Upload Nykaa PDF</div><div class="wcard-body">
+      <div class="dropzone" id="nk-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop your Nykaa PDF here, or click to browse</div><div class="drop-sub">Shipping invoices are removed and the cleaned PDF downloads automatically.</div></div>
+      <input type="file" id="nk-input" accept="application/pdf">
+      <div class="list-label mono" id="nk-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="nk-btn" disabled><svg width="15" height="15"><use href="#ic-download"></use></svg><span>Download cleaned PDF</span></button></div>
+    <div class="progress-card" id="nk-progress"><div class="progress-top"><span class="progress-status">Checking pages...</span><span class="progress-pct" id="nk-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="nk-fill"></div></div></div>
+    <div class="results-section" id="nk-results"><div class="stats-grid" id="nk-stats"></div></div>
+  </div>
+
 </div><!-- end #toolViews -->
 
 <div class="toast" id="toast"></div>
@@ -1834,11 +1847,12 @@ var CARD_META = {
   signPdf:        { title:'Sign PDF',          icon:'ic-sign',      category:'pdf',      kind:'custom',  desc:'Draw your signature and drop it onto the last page — or every page — of a PDF.' },
   pageNumbersPdf: { title:'Page Numbers',      icon:'ic-pagenum',   category:'pdf',      kind:'custom',  desc:'Stamp page numbers onto every page of a PDF — pick the position, starting number and format.' },
   redactPdf:      { title:'Redact PDF',        icon:'ic-redact',    category:'pdf',      kind:'custom',  desc:'Draw black-out boxes over sensitive text or images and permanently flatten the page so nothing can be recovered.' },
+  nykaaPdf:       { title:'Nykaa Label Cleaner', icon:'ic-trash', category:'pdf',    kind:'custom',  desc:'Removes Nykaa shipping invoices and moves orders with 2 or more of the same product to the end.' },
   editPdf:        { title:'Edit PDF',          icon:'ic-editpdf',   category:'pdf',      kind:'custom',  desc:'Click existing text to change it, or add brand-new text anywhere — full control over font, size, bold/italic and colour.' }
 };
 
 var CARD_ORDER_IMG = ['compress','resize','crop','convertToJpg','convertFromJpg','rotate','watermark','removebg','meme','photoeditor','blur','html2img','upscale','qrcode','palette'];
-var CARD_ORDER_PDF = ['mergePdf','imgToPdf','organizePdf','splitPdf','rotatePdf','pdfToJpg','watermarkPdf','signPdf','editPdf','pageNumbersPdf','redactPdf','cropPdf','compressPdf'];
+var CARD_ORDER_PDF = ['nykaaPdf','mergePdf','imgToPdf','organizePdf','splitPdf','rotatePdf','pdfToJpg','watermarkPdf','signPdf','editPdf','pageNumbersPdf','redactPdf','cropPdf','compressPdf'];
 var currentMode = 'image';
 
 function headerHtml(meta){ return '<div class="card-icon"><svg><use href="#'+meta.icon+'"></use></svg></div><div><h2>'+esc(meta.title)+'</h2><p>'+esc(meta.desc)+'</p></div>'; }
@@ -4106,6 +4120,69 @@ document.documentElement.setAttribute('data-theme','light');
   });
 })();
 
+/* ---- NYKAA LABEL CLEANER ---- */
+(function(){
+  var input=$('#nk-input'),btn=$('#nk-btn'),busy=false,out=null,outName='';
+  function isShippingInvoice(text){
+    var s=text.replace(/\s/g,'').toUpperCase();
+    return s.indexOf('TAXINVOICE')>-1 && s.indexOf('SHIPPINGCHARGES')>-1 && s.indexOf('996819')>-1 && s.indexOf('ITEM(S)INTHEBOX')===-1;
+  }
+  function progress(p){ $('#nk-fill').style.width=p+'%'; $('#nk-pct').textContent=p+'%'; }
+  btn.addEventListener('click',function(){ if(out) triggerDownload(out,outName); });
+  wireSinglePdfDropzone($('#nk-drop'),input,async function(file){
+    if(busy){ toast('Please wait for the current file to finish.'); return; }
+    if(typeof pdfjsLib==='undefined'||typeof PDFLib==='undefined'){ toast('PDF libraries failed to load.'); return; }
+    busy=true; out=null; btn.disabled=true; progress(0);
+    $('#nk-progress').style.display='block'; $('#nk-results').style.display='none';
+    $('#nk-count').textContent=file.name;
+    var doc=null;
+    try{
+      var bytes=await readFileAsArrayBuffer(file);
+      doc=await pdfjsLib.getDocument({data:bytes.slice(0)}).promise;
+      var total=doc.numPages,keep=[],orders=[],cur=null,unread=0;
+      for(var n=1;n<=total;n++){
+        var page=await doc.getPage(n);
+        var content=await page.getTextContent();
+        var strs=content.items.map(function(i){ return i.str; });
+        var text=strs.join('');
+        if(!isShippingInvoice(text)){
+          var isInvoice=text.replace(/\s/g,'').toUpperCase().indexOf('TAXINVOICE')>-1;
+          if(!cur||(!isInvoice&&cur.hasInvoice)){ cur={pages:[],hasInvoice:false,multi:false}; orders.push(cur); }
+          cur.pages.push(n-1);
+          if(isInvoice){
+            cur.hasInvoice=true;
+            // each product row reads: HSN code, Qty, Unit price
+            var row=/(?:^|\s)\d{6,8}\s+(\d{1,3})\s+[\d,]+\.\d{2}/g,line=strs.join(' ').replace(/\s+/g,' '),m,found=0;
+            while((m=row.exec(line))){ found++; if(+m[1]>=2) cur.multi=true; }
+            if(!found) unread++;
+          }
+        }
+        page.cleanup();
+        progress(Math.round(n/total*100));
+      }
+      var last=orders.filter(function(o){ return o.multi; });
+      orders.filter(function(o){ return !o.multi; }).concat(last).forEach(function(o){ keep=keep.concat(o.pages); });
+      var removed=total-keep.length;
+      $('#nk-stats').innerHTML=[[total,'Total pages'],[removed,'Shipping invoices removed'],[keep.length,'Pages kept'],[last.length,'Qty 2+ orders moved to end'],[unread,'Invoices with unreadable qty']].map(function(x){ return '<div class="stat-card"><div class="stat-value">'+x[0]+'</div><div class="stat-label">'+x[1]+'</div></div>'; }).join('');
+      $('#nk-results').style.display='block';
+      if(!removed&&!last.length){ toast('Nothing to change in this PDF.'); }
+      else if(!keep.length){ toast('Every page is a shipping invoice, nothing to save.'); }
+      else {
+        var src=await PDFLib.PDFDocument.load(bytes);
+        var dst=await PDFLib.PDFDocument.create();
+        (await dst.copyPages(src,keep)).forEach(function(p){ dst.addPage(p); });
+        out=new Blob([await dst.save()],{type:'application/pdf'});
+        outName=file.name.replace(/\.pdf$/i,'')+'-cleaned.pdf';
+        triggerDownload(out,outName);
+        btn.disabled=false;
+        toast(unread?'Done, but check '+unread+' invoice(s): quantity could not be read.':'Removed '+removed+' shipping invoices, moved '+last.length+' orders to the end.');
+      }
+    }catch(e){ console.error(e); toast('Could not clean that PDF.'); }
+    if(doc) doc.destroy();
+    $('#nk-progress').style.display='none'; busy=false;
+  });
+})();
+
 /* ---- NAV SCROLL ---- */
 (function(){ var nav=$('#mainNav'); if(!nav) return; var ticking=false; window.addEventListener('scroll',function(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ nav.classList.toggle('scrolled',window.scrollY>12); ticking=false; }); }); })();
 
@@ -4557,7 +4634,7 @@ document.addEventListener('DOMContentLoaded',function(){
  <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Quick launch a tool">
   <div class="command-input-wrap"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="commandInput" type="search" placeholder="What would you like to create?" aria-label="Search tools" autocomplete="off"><kbd>ESC</kbd></div>
   <div class="command-results" id="commandResults"></div>
-  <div class="command-footer"><span>↑↓ Navigate &nbsp; ↵ Open tool</span><span>All 28 tools, one shortcut away ✦</span></div>
+  <div class="command-footer"><span>↑↓ Navigate &nbsp; ↵ Open tool</span><span>All 29 tools, one shortcut away ✦</span></div>
  </div>
 </div>
 <script>
