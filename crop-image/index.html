@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Image Online | Proofsheet</title>
+<meta name="description" content="Draw a crop frame once and apply it across an entire batch — built-in presets for square, 4:3, 16:9 and more. Free browser tool. No sign-up required.">
+<link rel="canonical" href="https://bug-builds.github.io/Edit-images-and-pdf-tool/crop-image/">
+<meta property="og:title" content="Crop Image Online | Proofsheet">
+<meta property="og:description" content="Draw a crop frame once and apply it across an entire batch — built-in presets for square, 4:3, 16:9 and more. Free browser tool. No sign-up required.">
+<meta property="og:url" content="https://bug-builds.github.io/Edit-images-and-pdf-tool/crop-image/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#6045ca">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/effects.css">
+<link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/editor.css">
+<link rel="stylesheet" href="../assets/studio.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="ic-compress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5a1 1 0 01-1 1H3"/><path d="M3 3l6 6"/><path d="M15 21v-5a1 1 0 011-1h5"/><path d="M21 21l-6-6"/></g></symbol>
+<symbol id="ic-resize" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M3 3l6 6"/><path d="M21 15v6h-6"/><path d="M21 21l-6-6"/></g></symbol>
+<symbol id="ic-crop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 002 2h14"/><path d="M2 6h14a2 2 0 012 2v14"/></g></symbol>
+<symbol id="ic-tojpg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><circle cx="8" cy="8" r="1.4"/><path d="M3 14l4-4 3 3 3-3 4 4"/><path d="M16 21h5m0 0v-5m0 5l-6-6"/></g></symbol>
+<symbol id="ic-fromjpg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="2"/><circle cx="12" cy="12" r="1.4"/><path d="M7 18l4-4 3 3 3-3 4 4"/><path d="M8 3H3m0 0v5m0-5l6 6"/></g></symbol>
+<symbol id="ic-rotate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></g></symbol>
+<symbol id="ic-watermark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13l-3 3H4z"/><path d="M8 9h8M8 13h5"/></g></symbol>
+<symbol id="ic-meme" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 7.5h12M6 16.5h12" stroke-width="2.4"/></g></symbol>
+<symbol id="ic-photoedit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><circle cx="8" cy="10" r="1.3"/><path d="M4 17l4-4 3 3 3-2.5"/><path d="M16.5 16.5l4-4 1.5 1.5-4 4H16.5v-1.5z"/></g></symbol>
+<symbol id="ic-blur" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M8.5 10h.01M8.5 12h.01M8.5 14h.01M15.5 10h.01M15.5 12h.01M15.5 14h.01" stroke-width="2.2"/></g></symbol>
+<symbol id="ic-html2img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 9l5 5"/><path d="M16 4l5 5-5 5"/><rect x="9" y="15" width="6" height="5" rx="1"/></g></symbol>
+<symbol id="ic-removebg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="2.5 2.5"/><ellipse cx="12" cy="12" rx="5" ry="6"/></g></symbol>
+<symbol id="ic-upscale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6"/><path d="M3 3l5 5"/><path d="M21 15v6h-6"/><path d="M21 21l-5-5"/><path d="M12 9l1.2 2.5L15.5 12l-2.3.5L12 15l-1.2-2.5L8.5 12l2.3-.5z"/></g></symbol>
+<symbol id="ic-qrcode" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><path d="M14 14h.01M14 17h.01M14 20h.01M17 14h.01M17 17h.01M20 14h.01M20 17h.01M20 20h.01M17 20h.01" stroke-width="2.4"/></g></symbol>
+<symbol id="ic-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.5" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.5" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></g></symbol>
+<symbol id="ic-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></g></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"/></g></symbol>
+<symbol id="ic-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6"/></g></symbol>
+<symbol id="ic-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g></symbol>
+<symbol id="ic-organize" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="14" y="12" width="7" height="9" rx="1.3"/><rect x="3" y="16" width="7" height="5" rx="1.3"/></g></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/></g></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a5 5 0 010 10H9"/><path d="M3 9l5-5M3 9l5 5"/></g></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></g></symbol>
+<symbol id="ic-sign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2-4 3.5-9 5-9s.5 7 2.5 7 2-5 3.5-5 1 3.5 3 3.5 2-1.5 4-1.5"/><path d="M3 21h18"/></g></symbol>
+<symbol id="ic-pagenum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></g><text x="12" y="18" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">12</text></symbol>
+<symbol id="ic-redact" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></g><rect x="8" y="12" width="8" height="3.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-editpdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 15.5l6-6 2 2-6 6H9v-2z"/></g></symbol>
+</defs>
+</svg>
+
+<nav class="topbar" id="mainNav" aria-label="Main navigation">
+  <a href="#home" class="brand" id="brandHome" aria-label="Proofsheet home">
+    <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+    <span class="brand-name">proofsheet<span class="brand-period">.</span></span>
+    <span class="brand-badge">THE CREATIVE TOOLKIT</span>
+  </a>
+  <div class="nav-right">
+    <button class="nav-link" type="button" data-select-mode="image">Images</button>
+    <button class="nav-link" type="button" data-select-mode="pdf">PDFs</button>
+    <button class="nav-link" type="button" id="ps-sellers">Seller tools</button>
+    <button class="nav-search" id="navSearch" type="button" aria-label="Quick search tools"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Quick search</span><kbd>⌘ K</kbd></button>
+    <button class="nav-cta" type="button" data-go-library>Explore tools <span aria-hidden="true">↗</span></button>
+  </div>
+</nav>
+
+<section class="ps-guide" id="route-intro"><h1>Crop Image</h1><p>Set the crop on the first image. Check that the same frame works for the other images before exporting.</p><a href="../">All tools</a></section><div id="hub-view" style="display:none">
+  <div class="studio-wrap">
+    <header class="hero" id="home">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> FREE BROWSER TOOLS <span class="eyebrow-spark">✳</span></div>
+        <h1>Edit images &amp; PDFs<br><span class="hero-creative">in bulk.<span class="hero-swoosh"></span></span></h1>
+        <p class="sub">Resize photos, merge PDFs and prepare shipping labels. Your files stay on your device.</p>
+        <form id="ps-search" class="hero-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input id="ps-query" type="search" placeholder="Find a tool, e.g. resize" aria-label="Search all tools" autocomplete="off">
+          <button>Search</button>
+        </form>
+        <div class="hero-links"><a href="../compress-image/" data-route="compress">Compress images</a><a href="../merge-pdf/" data-route="mergePdf">Merge PDFs</a><a href="#seller">Seller tools ↓</a></div>
+        <div class="hero-trust"><span><b>30</b> free tools</span><i></i><span><b>100%</b> browser-based</span><i></i><span>No sign-up</span></div>
+      </div>
+      <div class="hero-art" aria-label="Interactive example of a photo background being removed">
+        <span class="art-doodle art-doodle-star">✳</span><span class="art-doodle art-doodle-ring"></span>
+        <div class="art-top-pill"><span class="art-top-dot"></span> Background remover</div>
+        <div class="art-window">
+          <div class="art-window-top"><div class="traffic"><i></i><i></i><i></i></div><span class="window-title">Creative canvas / remove bg</span><span class="window-action">✦</span></div>
+          <div class="art-compare" id="artCompare" style="--reveal:54%">
+            <div class="compare-before"><span class="compare-tag">Before</span><span class="compare-sun"></span><span class="compare-hill hill-one"></span><span class="compare-hill hill-two"></span><svg class="flower-art" viewBox="0 0 320 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="159" cy="191" rx="104" ry="12" fill="#6250b6" opacity=".11"/>
+<path d="M137 105 C147 87 165 87 183 105 L174 187 Q157 200 142 187 Z" fill="#f8b9a4"/>
+<path d="M135 107 L185 107 L181 122 L139 122 Z" fill="#ed8d78"/>
+<path d="M153 105 Q148 63 124 42 M161 104 Q166 55 185 27 M166 108 Q201 65 221 61" fill="none" stroke="#2e7867" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M147 85 Q107 92 105 70 Q126 62 147 85Z" fill="#459982"/><path d="M162 70 Q139 37 150 20 Q176 40 162 70Z" fill="#367d6b"/><path d="M175 88 Q197 82 202 103 Q180 105 175 88Z" fill="#64b49c"/>
+<g transform="translate(122 40)"><ellipse rx="16" ry="29" fill="#ef8c79" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f5ad8f" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e67a79" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1a16c" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9c9a4" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffde8a"/></g>
+<g transform="translate(187 25) scale(.82)"><ellipse rx="16" ry="29" fill="#e5a1d7" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d87db8" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1c0e0" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d084c2" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e7a1d7" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffdf86"/></g>
+<g transform="translate(221 59) scale(.65)"><ellipse rx="16" ry="29" fill="#ffca72" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#eaa14c" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f7d896" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f6b76a" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9d38a" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#bf6f47"/></g>
+<path d="M148 121 Q156 127 171 118" stroke="#fff4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg></div>
+            <div class="compare-after"><span class="compare-tag after-tag">After</span><svg class="flower-art" viewBox="0 0 320 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="159" cy="191" rx="104" ry="12" fill="#6250b6" opacity=".11"/>
+<path d="M137 105 C147 87 165 87 183 105 L174 187 Q157 200 142 187 Z" fill="#f8b9a4"/>
+<path d="M135 107 L185 107 L181 122 L139 122 Z" fill="#ed8d78"/>
+<path d="M153 105 Q148 63 124 42 M161 104 Q166 55 185 27 M166 108 Q201 65 221 61" fill="none" stroke="#2e7867" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M147 85 Q107 92 105 70 Q126 62 147 85Z" fill="#459982"/><path d="M162 70 Q139 37 150 20 Q176 40 162 70Z" fill="#367d6b"/><path d="M175 88 Q197 82 202 103 Q180 105 175 88Z" fill="#64b49c"/>
+<g transform="translate(122 40)"><ellipse rx="16" ry="29" fill="#ef8c79" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f5ad8f" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e67a79" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1a16c" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9c9a4" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffde8a"/></g>
+<g transform="translate(187 25) scale(.82)"><ellipse rx="16" ry="29" fill="#e5a1d7" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d87db8" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1c0e0" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d084c2" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e7a1d7" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffdf86"/></g>
+<g transform="translate(221 59) scale(.65)"><ellipse rx="16" ry="29" fill="#ffca72" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#eaa14c" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f7d896" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f6b76a" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9d38a" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#bf6f47"/></g>
+<path d="M148 121 Q156 127 171 118" stroke="#fff4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg></div>
+            <div class="compare-divider"><span class="compare-handle">↔</span></div>
+            <input class="compare-control" id="compareControl" type="range" min="5" max="95" value="54" aria-label="Move to compare original and transparent background" />
+          </div>
+          <div class="art-window-bottom"><span><i class="canvas-live"></i> Preview ready</span><span>PNG · Transparent</span></div>
+        </div>
+        <div class="art-floating-left"><span class="float-check">✓</span><span><b>Background removed!</b><small>That looks lovely</small></span></div>
+        <div class="art-floating-right"><span class="mini-spark">✦</span> Saved locally</div>
+        <span class="art-doodle art-doodle-burst">✧</span>
+      </div>
+    </header>
+
+    <section id="seller" aria-label="Seller tools">
+      <header><small>SELLER TOOLS</small><h2>Check orders<br>before you pack.</h2></header>
+      <a data-route="nykaaPdf" href="../nykaa-label-cleaner/"><b>Nykaa Label Cleaner <span>↗</span></b><p>Review invoice pages and group multi-quantity orders before printing.</p></a>
+      <a data-route="awb" href="../duplicate-awb-checker/"><b>Duplicate AWB Checker <span>↗</span></b><p>Find repeated tracking numbers and save a clean list for dispatch.</p></a>
+    </section>
+    <section class="studio-shortcuts" aria-label="Popular creative categories">
+      <div class="section-intro"><div><span class="section-eyebrow">QUICK START</span><h2>What are we making today?</h2></div><p>Start wherever inspiration strikes.</p></div>
+      <div class="shortcut-grid">
+        <button type="button" class="shortcut-card shortcut-ai" data-open-tool="removebg"><span class="shortcut-top"><span class="shortcut-label">01 / AI TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus ai-illus"><span class="illus-spark">✦</span><span class="illus-star">✳</span></span><span class="shortcut-title">AI Playground</span><span class="shortcut-desc">Make pixels magical</span></button>
+        <button type="button" class="shortcut-card shortcut-image" data-select-mode="image"><span class="shortcut-top"><span class="shortcut-label">02 / IMAGE TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus image-illus"><span class="image-sky"></span><span class="image-sun"></span><span class="image-mountain"></span></span><span class="shortcut-title">Photo Lab</span><span class="shortcut-desc">Every photo, perfected</span></button>
+        <button type="button" class="shortcut-card shortcut-pdf" data-select-mode="pdf"><span class="shortcut-top"><span class="shortcut-label">03 / PDF TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus pdf-illus"><span class="pdf-paper p1"></span><span class="pdf-paper p2"></span><span class="pdf-paper p3"><em>PDF</em></span></span><span class="shortcut-title">PDF Workshop</span><span class="shortcut-desc">Documents made simple</span></button>
+        <button type="button" class="shortcut-card shortcut-fun" data-open-tool="palette"><span class="shortcut-top"><span class="shortcut-label">04 / DESIGN TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus fun-illus"><i></i><i></i><i></i></span><span class="shortcut-title">Design Corner</span><span class="shortcut-desc">Play with colour & more</span></button>
+      </div>
+    </section>
+
+    <section class="featured-wrap" id="featuredWrap" aria-label="Featured AI tools">
+      <div class="section-intro featured-intro"><div><span class="section-eyebrow">AI IMAGE TOOLS</span><h2>Edit with AI <span class="title-spark">✦</span></h2></div><p>Powerful AI, running on your device.</p></div>
+      <div class="featured-grid">
+        <button type="button" class="featured-card" data-key="removebg"><span class="featured-card-copy"><span class="featured-badge">✦ AI POWERED</span><span class="card-title">Remove Background</span><span class="card-desc">Clean cutouts without a complicated editor.</span><span class="featured-power">Explore tool <span aria-hidden="true">↗</span></span></span><span class="feature-visual feature-rbg"><span class="feature-rbg-grid"></span><span class="feature-orb"></span><span class="feature-cut">✿</span></span></button>
+        <button type="button" class="featured-card" data-key="upscale"><span class="featured-card-copy"><span class="featured-badge">✦ AI POWERED</span><span class="card-title">Upscale Image</span><span class="card-desc">Give your favourite details a little more room.</span><span class="featured-power">Explore tool <span aria-hidden="true">↗</span></span></span><span class="feature-visual feature-ups"><span class="zoom-a">2×</span><span class="zoom-b">4×</span><span class="zoom-spark">✧</span></span></button>
+      </div>
+    </section>
+
+    <section class="library-section" id="library-section">
+      <div class="library-head"><div><span class="section-eyebrow">THE FULL TOOLBOX</span><h2>Find your next favourite tool.</h2><p>Choose a category or search by task.</p></div><div class="library-stat"><span class="library-stat-number">30</span><span>TOOLS TO EXPLORE</span></div></div>
+      <div class="recent-panel" id="recentPanel" hidden><span class="recent-kicker">YOUR RECENT PICKS</span><div id="recentTools" class="recent-tools"></div></div>
+      <div class="library-controls">
+        <div class="mode-switch" aria-label="Choose tool type"><button class="mode-btn active" data-mode="image">✳ <span>Image tools</span></button><button class="mode-btn" data-mode="pdf">▤ <span>PDF tools</span></button><button type="button" class="mode-btn" data-mode="seller"><span>Sellers</span></button></div>
+        <div class="library-actions"><button class="fave-filter" id="favoriteOnly" type="button" aria-pressed="false" title="Show saved tools"><span>☆</span> Saved</button>
+          <div class="search-wrap"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="toolSearch" placeholder="Search your tools..." autocomplete="off" aria-label="Search all tools"/><kbd>⌘ K</kbd></label></div>
+        </div>
+      </div>
+      <nav class="tabs" id="filterTabs" aria-label="Filter image tools"><button class="tab active" data-filter="all">All tools</button><button class="tab" data-filter="optimize">Optimize</button><button class="tab" data-filter="create">Create</button><button class="tab" data-filter="edit">Edit</button><button class="tab" data-filter="convert">Convert</button><button class="tab" data-filter="security">Security</button></nav>
+      <div class="library-grid-head"><span id="gridStatus">Explore tools</span><span class="library-grid-help">Tap any card to get started <span aria-hidden="true">↘</span></span></div>
+      <main id="tools"><section class="grid" id="toolGrid"></section><div class="search-empty" id="searchEmpty"><span>☁</span><strong>No tools found</strong><p>Try another search or filter.</p></div></main>
+    </section>
+  </div>
+  <details class="catalog"><summary>All 30 tools</summary><div><a data-route="awb" href="../duplicate-awb-checker/">Duplicate AWB Checker</a><a data-route="compress" href="../compress-image/">Compress Image</a><a data-route="resize" href="../resize-image/">Resize Image</a><a data-route="crop" href="../crop-image/">Crop Image</a><a data-route="convertToJpg" href="../convert-to-jpg/">Convert to JPG</a><a data-route="convertFromJpg" href="../convert-from-jpg/">Convert from JPG</a><a data-route="rotate" href="../rotate-image/">Rotate Image</a><a data-route="watermark" href="../watermark-image/">Watermark Image</a><a data-route="meme" href="../meme-generator/">Meme Generator</a><a data-route="photoeditor" href="../photo-editor/">Photo Editor</a><a data-route="blur" href="../blur-face/">Blur Face</a><a data-route="html2img" href="../html-to-image/">HTML to Image</a><a data-route="removebg" href="../remove-background/">Remove Background</a><a data-route="upscale" href="../upscale-image/">Upscale Image</a><a data-route="qrcode" href="../qr-code-generator/">QR Code Generator</a><a data-route="palette" href="../color-palette/">Color Palette</a><a data-route="mergePdf" href="../merge-pdf/">Merge PDFs</a><a data-route="imgToPdf" href="../images-to-pdf/">Images to PDF</a><a data-route="splitPdf" href="../split-pdf/">Split PDF</a><a data-route="rotatePdf" href="../rotate-pdf/">Rotate PDF</a><a data-route="pdfToJpg" href="../pdf-to-jpg/">PDF to JPG</a><a data-route="watermarkPdf" href="../watermark-pdf/">Watermark PDF</a><a data-route="cropPdf" href="../crop-pdf/">Crop PDF</a><a data-route="compressPdf" href="../compress-pdf/">Compress PDF</a><a data-route="organizePdf" href="../organize-pdf/">Organize PDF</a><a data-route="signPdf" href="../sign-pdf/">Sign PDF</a><a data-route="pageNumbersPdf" href="../pdf-page-numbers/">Page Numbers</a><a data-route="redactPdf" href="../redact-pdf/">Redact PDF</a><a data-route="nykaaPdf" href="../nykaa-label-cleaner/">Nykaa Label Cleaner</a><a data-route="editPdf" href="../edit-pdf/">Edit PDF</a></div></details>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span><span></span></div><span class="brand-name">Proofsheet</span></div>
+        <p>Every tool on this page runs locally with JavaScript — your files are <b>never uploaded anywhere</b>. Built for people who process a lot of images and PDFs and don't have time for that.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Images</h4><div><a href="#" data-card-link="compress">Compress</a><a href="#" data-card-link="resize">Resize</a><a href="#" data-card-link="crop">Crop</a><a href="#" data-card-link="watermark">Watermark</a><a href="#" data-card-link="removebg">Remove BG</a></div></div>
+        <div class="footer-col"><h4>PDFs</h4><div><a href="#" data-card-link="mergePdf">Merge</a><a href="#" data-card-link="splitPdf">Split</a><a href="#" data-card-link="cropPdf">Crop</a><a href="#" data-card-link="editPdf">Edit</a><a href="#" data-card-link="compressPdf">Compress</a></div></div>
+        <div class="footer-col"><h4>Company</h4><div><a href="#" data-legal-link="about">About Us</a><a href="#" data-legal-link="contact">Contact Us</a><a href="#" data-legal-link="faq">FAQ</a></div></div>
+        <div class="footer-col"><h4>Legal</h4><div><a href="#" data-legal-link="privacy">Privacy Policy</a><a href="#" data-legal-link="terms">Terms of Service</a><a href="#" data-legal-link="disclaimer">Disclaimer</a></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Proofsheet</span><span>Built for bulk work.</span></div>
+  </footer>
+</div>
+
+<!-- ===== LEGAL / COMPANY MODAL ===== -->
+<div id="legalOverlay" class="legal-overlay" aria-hidden="true">
+  <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button type="button" class="legal-close" id="legalCloseBtn" aria-label="Close">&times;</button>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<!-- ===== TOOL VIEWS ===== -->
+<div id="toolViews">
+
+  <div class="tool-view" id="view-compress"></div>
+  <div class="tool-view" id="view-resize"></div>
+  <div class="tool-view" id="view-rotate"></div>
+  <div class="tool-view" id="view-convertToJpg"></div>
+  <div class="tool-view" id="view-convertFromJpg"></div>
+  <div class="tool-view" id="view-watermark"></div>
+
+  <!-- ===== REMOVE BACKGROUND ===== -->
+  <div class="tool-view" id="view-removebg">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="removebg"></div>
+
+    <!-- Upload dropzone -->
+    <div class="wcard" id="rbg-upload-card">
+      <div class="wcard-header"><span class="dot"></span>Upload image</div>
+      <div class="wcard-body">
+        <div class="dropzone" id="rbg-drop">
+          <div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-removebg"></use></svg></div>
+          <div class="drop-title">Drop one image — or many for bulk mode — or click to browse</div>
+          <div class="drop-sub">AI removes the background entirely in your browser — nothing is sent to any server.<br><b>Bulk mode:</b> select or drop several images at once and download them all as a zip.<br><span>JPG</span><span>PNG</span><span>WEBP</span></div>
+        </div>
+        <input type="file" id="rbg-input" accept="image/*" multiple>
+        <div class="hint" style="margin-top:14px;">First run downloads the RMBG-1.4 model (~45 MB, quantized) and caches it — subsequent runs are instant.</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="rbg-progress-wrap" id="rbg-progress-wrap">
+      <div class="rbg-progress-spinner" aria-hidden="true">
+        <svg class="ld-svg" viewBox="0 0 96 100" width="86" height="90">
+          <ellipse class="gh-shadow" cx="48" cy="93" rx="22" ry="3.6" fill="#000"/>
+          <g transform="translate(2 10) scale(.55)"><path class="ld-tw" d="M12 1c1 6 3 9 11 11-8 2-10 5-11 11-1-6-3-9-11-11 8-2 10-5 11-11z"/></g>
+          <g transform="translate(76 4) scale(.7)"><path class="ld-tw" style="animation-delay:.7s" d="M12 1c1 6 3 9 11 11-8 2-10 5-11 11-1-6-3-9-11-11 8-2 10-5 11-11z"/></g>
+          <g transform="translate(80 66) scale(.45)"><path class="ld-tw" style="animation-delay:1.2s" d="M12 1c1 6 3 9 11 11-8 2-10 5-11 11-1-6-3-9-11-11 8-2 10-5 11-11z"/></g>
+          <g class="gh-float">
+            <ellipse class="gh-arm l" cx="15" cy="56" rx="7" ry="4"/>
+            <ellipse class="gh-arm r" cx="81" cy="56" rx="7" ry="4"/>
+            <path class="gh-body" d="M20 70V42C20 24 32 12 48 12S76 24 76 42V70a9.33 9.33 0 0 1-18.67 0a9.33 9.33 0 0 1-18.66 0a9.33 9.33 0 0 1-18.67 0z"/>
+            <ellipse class="gh-eye" cx="39" cy="42" rx="3.4" ry="4.8" fill="#1c1714"/>
+            <ellipse class="gh-eye" cx="57" cy="42" rx="3.4" ry="4.8" fill="#1c1714"/>
+            <ellipse cx="31" cy="52" rx="4.6" ry="3" fill="#ff8f78" opacity=".55"/>
+            <ellipse cx="65" cy="52" rx="4.6" ry="3" fill="#ff8f78" opacity=".55"/>
+            <path d="M44 51q4 4.5 8 0" fill="none" stroke="#1c1714" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="rbg-progress-title" id="rbg-ptitle">Processing…</div>
+      <div class="rbg-progress-sub" id="rbg-psub">Starting up</div>
+      <div class="rbg-bar-row">
+        <div class="rbg-bar-wrap cute-bar"><div class="rbg-bar-fill cute-fill" id="rbg-bar"></div></div>
+        <span class="rbg-bar-pct" id="rbg-pct">0%</span>
+      </div>
+      <div class="rbg-notice">This may take 10–30 seconds on first run while the model downloads. Your image never leaves your device.</div>
+    </div>
+
+    <!-- Error box -->
+    <div class="rbg-error-box" id="rbg-error-box">
+      <h3>Something went wrong</h3>
+      <p id="rbg-error-msg">An unknown error occurred.</p>
+      <button class="rbg-try-another" id="rbg-retry-btn" style="margin-top:14px;" onclick="rbgReset()">Try again</button>
+    </div>
+
+    <!-- Result -->
+    <div class="rbg-result-wrap" id="rbg-result-wrap">
+      <div class="wcard">
+        <div class="wcard-header"><span class="dot"></span>Result</div>
+        <div class="wcard-body">
+
+          <!-- Preview tabs -->
+          <div class="rbg-preview-tabs">
+            <button class="rbg-ptab active" onclick="rbgSetTab('result',this)">Removed BG</button>
+            <button class="rbg-ptab" onclick="rbgSetTab('original',this)">Original</button>
+          </div>
+
+          <!-- Eraser -->
+          <div class="rbg-eraser" id="rbg-eraser">
+            <div class="rbg-er-head">
+              <span class="rbg-er-title">Clean up leftover spots</span>
+              <button class="btn-ghost" id="rbg-er-toggle" type="button">Eraser: off</button>
+            </div>
+            <div class="rbg-er-tools" id="rbg-er-tools">
+              <button class="btn-ghost active" type="button" data-ermode="erase">Erase</button>
+              <button class="btn-ghost" type="button" data-ermode="restore">Restore</button>
+              <label>Size <input type="range" id="rbg-er-size" min="4" max="140" value="30"></label>
+              <button class="btn-ghost" type="button" id="rbg-er-undo" disabled>Undo</button>
+              <button class="btn-ghost" type="button" id="rbg-er-reset">Reset edits</button>
+            </div>
+            <div class="rbg-er-hint">Paint over stray bits to erase them. Use Restore to bring back anything removed by mistake.</div>
+          </div>
+
+          <!-- Canvas preview -->
+          <div class="rbg-preview-canvas-wrap" id="rbg-preview-wrap">
+            <canvas id="rbg-result-canvas"></canvas>
+          </div>
+
+          <div class="rbg-meta-row" id="rbg-meta"></div>
+
+          <!-- Background selector -->
+          <div class="rbg-bg-row">
+            <span class="rbg-bg-label">Background</span>
+            <div class="rbg-swatch rbg-swatch-transparent on" id="rbg-sw-transparent" title="Transparent" onclick="rbgSetBg('transparent',this)"></div>
+            <div class="rbg-swatch" id="rbg-sw-white" style="background:#ffffff;" title="White" onclick="rbgSetBg('#ffffff',this)"></div>
+            <div class="rbg-swatch" style="background:#000000;" title="Black" onclick="rbgSetBg('#000000',this)"></div>
+            <div class="rbg-swatch" style="background:#efe8d8;" title="Paper" onclick="rbgSetBg('#efe8d8',this)"></div>
+            <div class="rbg-swatch" style="background:#1c1714;" title="Ink" onclick="rbgSetBg('#1c1714',this)"></div>
+            <div class="rbg-swatch" style="background:#ff4d2e;" title="Accent" onclick="rbgSetBg('#ff4d2e',this)"></div>
+            <div class="rbg-swatch" style="background:linear-gradient(135deg,#ff4d2e,#e0a435);" title="Gradient" onclick="rbgSetBg('gradient-warm',this)"></div>
+            <div class="rbg-color-input-wrap" title="Custom colour">
+              <input type="color" id="rbg-custom-color" value="#4f8ef7" onchange="rbgSetBg(this.value,null)">
+            </div>
+          </div>
+
+          <!-- Format selector -->
+          <div class="rbg-format-row">
+            <span class="rbg-fmt-label">Export as</span>
+            <button class="rbg-fmtbtn active" onclick="rbgSetFmt('png',this)">PNG</button>
+            <button class="rbg-fmtbtn" onclick="rbgSetFmt('webp',this)">WEBP</button>
+            <button class="rbg-fmtbtn" onclick="rbgSetFmt('jpg',this)">JPG</button>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-primary" id="rbg-download-btn" onclick="rbgDownload()">
+              <svg width="15" height="15"><use href="#ic-download"></use></svg>
+              Download image
+            </button>
+            <button class="rbg-try-another" onclick="rbgReset()">Try another image</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BULK MODE ===== -->
+    <div class="rbg-bulk-wrap" id="rbg-bulk-wrap">
+      <div class="wcard">
+        <div class="wcard-header"><span class="dot"></span>Bulk background removal</div>
+        <div class="wcard-body">
+          <div class="bulk-summary">
+            <div>
+              <div class="bulk-title" id="rbg-bulk-title">Getting ready…</div>
+              <div class="bulk-sub" id="rbg-bulk-sub"></div>
+            </div>
+            <span class="bulk-count" id="rbg-bulk-count">0 / 0</span>
+          </div>
+          <div class="rbg-bar-row">
+            <div class="cute-bar bulk-main-bar"><div class="cute-fill" id="rbg-bulk-bar"></div></div>
+            <span class="rbg-bar-pct" id="rbg-bulk-pct">0%</span>
+          </div>
+
+          <div class="bulk-list" id="rbg-bulk-list"></div>
+
+          <div class="bulk-bgrow" id="rbg-bulk-bgrow">
+            <span class="bulk-lbl">Background</span>
+            <div class="bulk-sw tp on" data-bg="transparent" title="Transparent"></div>
+            <div class="bulk-sw" data-bg="#ffffff" style="background:#ffffff;" title="White"></div>
+            <div class="bulk-sw" data-bg="#000000" style="background:#000000;" title="Black"></div>
+            <div class="bulk-sw" data-bg="#efe8d8" style="background:#efe8d8;" title="Paper"></div>
+            <div class="bulk-sw" data-bg="#1c1714" style="background:#1c1714;" title="Ink"></div>
+            <div class="bulk-sw" data-bg="#ff4d2e" style="background:#ff4d2e;" title="Accent"></div>
+            <div class="bulk-sw" data-bg="gradient-warm" style="background:linear-gradient(135deg,#ff4d2e,#e0a435);" title="Gradient"></div>
+            <div class="bulk-sw cust" title="Custom colour" style="background:conic-gradient(#ff4d2e,#e0a435,#3f7d4f,#4f8ef7,#9b6bff,#ff4d2e);"><input type="color" id="rbg-bulk-color" value="#4f8ef7"></div>
+          </div>
+          <div class="bulk-bgrow">
+            <span class="bulk-lbl">Export as</span>
+            <button class="btn-ghost bulk-fmt active" data-fmt="png">PNG</button>
+            <button class="btn-ghost bulk-fmt" data-fmt="webp">WEBP</button>
+            <button class="btn-ghost bulk-fmt" data-fmt="jpg">JPG</button>
+          </div>
+
+          <div class="action-row" style="margin-top:22px;">
+            <button class="btn-primary" id="rbg-bulk-dl" disabled>
+              <svg width="15" height="15"><use href="#ic-download"></use></svg>
+              <span id="rbg-bulk-dl-label">Download all (.zip)</span>
+            </button>
+            <button class="btn-secondary" id="rbg-bulk-add-btn">+ Add more</button>
+            <button class="btn-secondary" id="rbg-bulk-retry" style="display:none;">Retry failed</button>
+            <button class="rbg-try-another" id="rbg-bulk-reset">Start over</button>
+          </div>
+          <input type="file" id="rbg-bulk-add" accept="image/*" multiple style="display:none;">
+          <div class="hint" style="margin-top:14px;">Images are processed one after another on your device and never uploaded. Up to 100 per batch.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== UPSCALE IMAGE ===== -->
+  <div class="tool-view" id="view-upscale">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="upscale"></div>
+
+    <!-- Upload dropzone -->
+    <div class="wcard" id="ups-upload-card">
+      <div class="wcard-header"><span class="dot"></span>Upload image</div>
+      <div class="wcard-body">
+        <div class="dropzone" id="ups-drop">
+          <div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upscale"></use></svg></div>
+          <div class="drop-title">Drop an image here, or click to browse</div>
+          <div class="drop-sub">AI enlarges the image entirely in your browser — nothing is sent to any server.<br><span>JPG</span><span>PNG</span><span>WEBP</span></div>
+        </div>
+        <input type="file" id="ups-input" accept="image/*">
+
+        <div class="ups-scale-block">
+          <div class="ups-scale-head">
+            <span class="rbg-bg-label">Scale</span>
+            <span class="ups-scale-readout" id="ups-scale-readout">2.0×</span>
+          </div>
+          <input type="range" id="ups-scale-slider" class="ups-scale-slider" min="1.5" max="4" step="0.1" value="2">
+          <div class="ups-scale-ticks"><span>1.5×</span><span>4×</span></div>
+        </div>
+        <div class="hint" style="margin-top:14px;">First run downloads a Swin2SR model (~20–55 MB, quantized, depends on scale) and caches it — subsequent runs at the same scale tier are instant.</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="rbg-progress-wrap" id="ups-progress-wrap">
+      <div class="rbg-progress-spinner" aria-hidden="true">
+        <svg class="ld-svg" viewBox="0 0 140 92" width="140" height="92">
+          <ellipse cx="70" cy="80" rx="60" ry="3.5" fill="rgba(0,0,0,.12)"/>
+          <g transform="translate(96 4) scale(.6)"><path class="ld-tw" d="M12 1c1 6 3 9 11 11-8 2-10 5-11 11-1-6-3-9-11-11 8-2 10-5 11-11z"/></g>
+          <g transform="translate(120 20) scale(.45)"><path class="ld-tw" style="animation-delay:.8s" d="M12 1c1 6 3 9 11 11-8 2-10 5-11 11-1-6-3-9-11-11 8-2 10-5 11-11z"/></g>
+          <g class="gr g1"><rect x="12" y="56" width="20" height="20" rx="5"/>
+            <circle cx="17.5" cy="64" r="1.8" fill="#1c1714"/><circle cx="26.5" cy="64" r="1.8" fill="#1c1714"/>
+            <path d="M18 69q4 3 8 0" fill="none" stroke="#1c1714" stroke-width="1.6" stroke-linecap="round"/></g>
+          <g class="gr g2"><rect x="44" y="44" width="32" height="32" rx="7"/>
+            <circle cx="52" cy="57" r="2.2" fill="#1c1714"/><circle cx="68" cy="57" r="2.2" fill="#1c1714"/>
+            <path d="M54 64q6 5 12 0" fill="none" stroke="#1c1714" stroke-width="1.9" stroke-linecap="round"/></g>
+          <g class="gr g3"><rect x="88" y="32" width="44" height="44" rx="9"/>
+            <circle cx="101" cy="49" r="2.8" fill="#1c1714"/><circle cx="119" cy="49" r="2.8" fill="#1c1714"/>
+            <ellipse cx="95" cy="57" rx="4" ry="2.6" fill="#fff" opacity=".4"/><ellipse cx="125" cy="57" rx="4" ry="2.6" fill="#fff" opacity=".4"/>
+            <path d="M102 58q8 7 16 0" fill="none" stroke="#1c1714" stroke-width="2.2" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+      <div class="rbg-progress-title" id="ups-ptitle">Processing…</div>
+      <div class="rbg-progress-sub" id="ups-psub">Starting up</div>
+      <div class="rbg-bar-row">
+        <div class="rbg-bar-wrap cute-bar"><div class="rbg-bar-fill cute-fill" id="ups-bar"></div></div>
+        <span class="rbg-bar-pct" id="ups-pct">0%</span>
+      </div>
+      <div class="rbg-notice">This may take 10–40 seconds on first run while the model downloads. Your image never leaves your device.</div>
+    </div>
+
+    <!-- Error box -->
+    <div class="rbg-error-box" id="ups-error-box">
+      <h3>Something went wrong</h3>
+      <p id="ups-error-msg">An unknown error occurred.</p>
+      <button class="rbg-try-another" id="ups-retry-btn" style="margin-top:14px;" onclick="upsReset()">Try again</button>
+    </div>
+
+    <!-- Result -->
+    <div class="rbg-result-wrap" id="ups-result-wrap">
+      <div class="wcard">
+        <div class="wcard-header"><span class="dot"></span>Result</div>
+        <div class="wcard-body">
+
+          <!-- Preview tabs -->
+          <div class="rbg-preview-tabs">
+            <button class="rbg-ptab active" onclick="upsSetTab('result',this)">Upscaled</button>
+            <button class="rbg-ptab" onclick="upsSetTab('original',this)">Original</button>
+          </div>
+
+          <!-- Canvas preview -->
+          <div class="rbg-preview-canvas-wrap" id="ups-preview-wrap">
+            <canvas id="ups-result-canvas"></canvas>
+          </div>
+
+          <div class="rbg-meta-row" id="ups-meta"></div>
+
+          <div class="rbg-format-row">
+            <span class="rbg-fmt-label">Export as</span>
+            <button class="rbg-fmtbtn active" onclick="upsSetFmt('png',this)">PNG</button>
+            <button class="rbg-fmtbtn" onclick="upsSetFmt('webp',this)">WEBP</button>
+            <button class="rbg-fmtbtn" onclick="upsSetFmt('jpg',this)">JPG</button>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-primary" id="ups-download-btn" onclick="upsDownload()">
+              <svg width="15" height="15"><use href="#ic-download"></use></svg>
+              Download image
+            </button>
+            <button class="rbg-try-another" onclick="upsReset()">Try another image</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Images to PDF -->
+  <div class="tool-view" id="view-imgToPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="imgToPdf"></div>
+    <div class="wcard"><div class="wcard-body">
+      <div class="dropzone" id="i2p-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop images here to convert to PDF</div></div>
+      <input type="file" id="i2p-input" multiple accept="image/jpeg, image/png">
+      <div class="action-row"><button class="btn-primary" id="i2p-btn" disabled>Create PDF</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-mergePdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="mergePdf"></div>
+    <div class="wcard"><div class="wcard-body">
+      <div class="dropzone" id="merge-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop multiple PDF files here</div></div>
+      <input type="file" id="merge-input" multiple accept="application/pdf">
+      <div class="action-row"><button class="btn-primary" id="merge-btn" disabled>Merge PDFs</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-splitPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="splitPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="sp-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="sp-input" accept="application/pdf">
+      <div class="list-label mono" id="sp-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="sp-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Choose how to split</div><div class="wcard-body">
+      <div class="aspect-row" id="sp-mode-row"><button class="tab active" data-spmode="range">Extract a page range</button><button class="tab" data-spmode="each">Every page as its own PDF</button></div>
+      <div class="settings-grid" id="sp-range-fields"><div class="field"><label>From page</label><input type="number" id="sp-from" min="1" value="1"></div><div class="field"><label>To page</label><input type="number" id="sp-to" min="1" value="1"></div></div>
+      <div class="hint" id="sp-page-hint"></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="sp-apply-btn" disabled><div class="spinner" id="sp-spinner"></div><svg width="15" height="15"><use href="#ic-crop"></use></svg><span id="sp-btn-text">Split PDF</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-rotatePdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="rotatePdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="rp-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="rp-input" accept="application/pdf">
+      <div class="list-label mono" id="rp-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="rp-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Choose rotation</div><div class="wcard-body">
+      <div class="aspect-row" id="rp-angle-row"><button class="tab active" data-angle="90">90° clockwise</button><button class="tab" data-angle="180">180°</button><button class="tab" data-angle="270">90° counter-clockwise</button></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="rp-apply-btn" disabled><div class="spinner" id="rp-spinner"></div><svg width="15" height="15"><use href="#ic-rotate"></use></svg><span id="rp-btn-text">Rotate & download</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-pdfToJpg">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="pdfToJpg"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="p2j-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="p2j-input" accept="application/pdf">
+      <div class="list-label mono" id="p2j-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="p2j-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Export settings</div><div class="wcard-body">
+      <div class="settings-grid">
+        <div class="field"><label>Quality</label><div class="range-row"><input type="range" id="p2j-quality" min="50" max="100" value="92"><span class="range-val" id="p2j-quality-val">92</span></div></div>
+        <div class="field"><label>Resolution scale</label><select id="p2j-scale"><option value="1">1× (fast)</option><option value="2" selected>2× (sharp)</option><option value="3">3× (very sharp)</option></select></div>
+      </div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="p2j-apply-btn" disabled><div class="spinner" id="p2j-spinner"></div><svg width="15" height="15"><use href="#ic-tojpg"></use></svg><span id="p2j-btn-text">Convert to JPG</span></button></div>
+    <div class="progress-card" id="p2j-progress"><div class="progress-top"><span class="progress-status">Converting...</span><span class="progress-pct" id="p2j-progress-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="p2j-progress-fill"></div></div></div>
+  </div>
+
+  <div class="tool-view" id="view-watermarkPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="watermarkPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="wp-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="wp-input" accept="application/pdf">
+      <div class="list-label mono" id="wp-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="wp-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Watermark settings</div><div class="wcard-body">
+      <div class="settings-grid">
+        <div class="field" style="grid-column:1/-1;"><label>Text</label><input type="text" id="wp-text" value="CONFIDENTIAL"></div>
+        <div class="field"><label>Font size</label><div class="range-row"><input type="range" id="wp-size" min="12" max="120" value="48"><span class="range-val" id="wp-size-val">48</span></div></div>
+        <div class="field"><label>Opacity</label><div class="range-row"><input type="range" id="wp-opacity" min="5" max="100" value="25"><span class="range-val" id="wp-opacity-val">25%</span></div></div>
+        <div class="field"><label>Rotation</label><div class="range-row"><input type="range" id="wp-rotation" min="0" max="360" value="45"><span class="range-val" id="wp-rotation-val">45°</span></div></div>
+        <div class="field"><label>Color</label><input type="color" id="wp-color" value="#ff4d2e"></div>
+      </div>
+    </div></div>
+    <div class="wcard" id="wp-preview-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>3 — Preview</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="wp-preview-canvas"></canvas></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="wp-apply-btn" disabled><div class="spinner" id="wp-spinner"></div><svg width="15" height="15"><use href="#ic-watermark"></use></svg><span id="wp-btn-text">Add watermark & download</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-cropPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="cropPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="cp-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div><div class="drop-sub">Page 1 sets the cutout regions — the same regions are applied to every page.</div></div>
+      <input type="file" id="cp-input" accept="application/pdf">
+      <div class="list-label mono" id="cp-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="cp-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Draw your cutout regions</div><div class="wcard-body">
+      <div class="aspect-row" id="cp-detect-row" style="margin-bottom:12px;"><button class="tab active" data-cpdetect="manual">Manual</button><button class="tab" data-cpdetect="auto">Auto-detect</button></div>
+      <div class="canvas-wrap"><canvas id="cp-canvas"></canvas></div>
+      <div class="coord-readout" id="cp-readout">0 regions marked</div>
+      <div class="hint" id="cp-hint">Drag on the page to draw a region. Drag a corner or edge handle to resize, drag inside to move. Click a region to select it, then duplicate it to copy its exact size to a new spot.</div>
+      <div class="action-row"><button class="btn-secondary" id="cp-duplicate-btn" disabled>Duplicate selected region</button><button class="btn-secondary" id="cp-undo-btn">Undo last region</button><button class="btn-secondary" id="cp-clear-btn">Clear all regions</button></div>
+      <div class="settings-grid" style="margin-top:14px;">
+        <div class="field"><label>Skip near-blank crops</label><div class="range-row"><input type="range" id="cp-blank-threshold" min="90" max="100" value="99"><span class="range-val" id="cp-blank-threshold-val">99%</span></div></div>
+      </div>
+      <div class="hint">A cropped region is dropped from the output automatically when this much of it is blank/white — raise it to keep faint content, lower it to drop more.</div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="cp-apply-btn" disabled><div class="spinner" id="cp-spinner"></div><svg width="15" height="15"><use href="#ic-crop"></use></svg><span id="cp-btn-text">Apply crop to all pages</span></button></div>
+    <div class="progress-card" id="cp-progress"><div class="progress-top"><span class="progress-status">Cropping...</span><span class="progress-pct" id="cp-progress-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="cp-progress-fill"></div></div></div>
+    <div class="results-section" id="cp-results"><div class="stats-grid" id="cp-stats"></div></div>
+  </div>
+
+  <div class="tool-view" id="view-compressPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="compressPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="cpr-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div><div class="drop-sub">Works best on scanned or image-heavy PDFs.</div></div>
+      <input type="file" id="cpr-input" accept="application/pdf">
+      <div class="list-label mono" id="cpr-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="cpr-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Compression level</div><div class="wcard-body">
+      <div class="aspect-row" id="cpr-level-row"><button class="tab" data-level="light">Light — best quality</button><button class="tab active" data-level="medium">Medium — recommended</button><button class="tab" data-level="strong">Strong — smallest size</button></div>
+      <div class="hint" id="cpr-level-hint">Re-renders each page at a balanced resolution and JPEG quality — a good default for most scanned documents.</div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="cpr-apply-btn" disabled><div class="spinner" id="cpr-spinner"></div><svg width="15" height="15"><use href="#ic-compress"></use></svg><span id="cpr-btn-text">Compress PDF</span></button></div>
+    <div class="progress-card" id="cpr-progress"><div class="progress-top"><span class="progress-status">Compressing...</span><span class="progress-pct" id="cpr-progress-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="cpr-progress-fill"></div></div></div>
+    <div class="results-section" id="cpr-results"><div class="stats-grid" id="cpr-stats"></div></div>
+  </div>
+
+  <div class="tool-view" id="view-organizePdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="organizePdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="og-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div><div class="drop-sub">Reorder, rotate, delete, or number pages — then export.</div></div>
+      <input type="file" id="og-input" accept="application/pdf">
+    </div></div>
+    <div class="wcard" id="og-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Arrange pages</div><div class="wcard-body">
+      <div class="hint" style="margin-bottom:14px;">Drag a page to reorder it. Use the buttons on each page to rotate or remove it.</div>
+      <div class="page-grid" id="og-page-grid"></div>
+    </div></div>
+    <div class="wcard" id="og-numbering-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>3 — Page numbers <span style="font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></div><div class="wcard-body">
+      <div class="settings-grid">
+        <div class="field" style="display:flex;align-items:flex-end;"><label class="chk"><input type="checkbox" id="og-numbers-on"> Add page numbers</label></div>
+        <div class="field"><label>Position</label><select id="og-numbers-pos"><option value="bottom-center" selected>Bottom center</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option></select></div>
+        <div class="field"><label>Starting number</label><input type="number" id="og-numbers-start" min="1" value="1"></div>
+      </div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="og-apply-btn" disabled><div class="spinner" id="og-spinner"></div><svg width="15" height="15"><use href="#ic-download"></use></svg><span id="og-btn-text">Save & download PDF</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-signPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="signPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="sig-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="sig-input" accept="application/pdf">
+      <div class="list-label mono" id="sig-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="sig-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Draw your signature</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="sig-pad" width="600" height="180" style="cursor:crosshair;"></canvas></div>
+      <div class="action-row"><button class="btn-secondary" id="sig-clear-btn">Clear signature</button></div>
+      <div class="settings-grid" style="margin-top:4px;">
+        <div class="field"><label>Place on</label><div class="aspect-row" id="sig-pages-row" style="margin:0;"><button class="tab active" data-sigpages="last">Last page</button><button class="tab" data-sigpages="all">Every page</button></div></div>
+        <div class="field"><label>Width</label><div class="range-row"><input type="range" id="sig-size" min="60" max="400" value="160"><span class="range-val" id="sig-size-val">160</span></div></div>
+      </div>
+    </div></div>
+    <div class="wcard" id="sig-preview-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>3 — Drag your signature into place</div><div class="wcard-body">
+      <div class="hint" style="margin-bottom:10px;">Drag the signature anywhere on the page preview below — this is exactly where it will land on the PDF.</div>
+      <div class="sig-preview-wrap" id="sig-preview-wrap">
+        <img id="sig-preview-page" alt="Page preview">
+        <div class="sig-drag-box" id="sig-drag-box"><img id="sig-drag-img" alt="Your signature" draggable="false"></div>
+      </div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="sig-apply-btn" disabled><div class="spinner" id="sig-spinner"></div><svg width="15" height="15"><use href="#ic-sign"></use></svg><span id="sig-btn-text">Add signature & download</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-pageNumbersPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="pageNumbersPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="pn-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div></div>
+      <input type="file" id="pn-input" accept="application/pdf">
+      <div class="list-label mono" id="pn-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="pn-options-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Numbering settings</div><div class="wcard-body">
+      <div class="settings-grid">
+        <div class="field"><label>Position</label><select id="pn-pos"><option value="bottom-center" selected>Bottom center</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option></select></div>
+        <div class="field"><label>Starting number</label><input type="number" id="pn-start" min="1" value="1"></div>
+        <div class="field"><label>Font size</label><div class="range-row"><input type="range" id="pn-size" min="8" max="24" value="10"><span class="range-val" id="pn-size-val">10</span></div></div>
+        <div class="field"><label>Format</label><select id="pn-format"><option value="n" selected>1, 2, 3…</option><option value="n-of-total">1 of N</option></select></div>
+      </div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="pn-apply-btn" disabled><div class="spinner" id="pn-spinner"></div><svg width="15" height="15"><use href="#ic-pagenum"></use></svg><span id="pn-btn-text">Add page numbers & download</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-redactPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="redactPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="rd-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div><div class="drop-sub">Page 1 sets the redaction boxes — the same boxes are blacked out on every page.</div></div>
+      <input type="file" id="rd-input" accept="application/pdf">
+      <div class="list-label mono" id="rd-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="rd-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Draw boxes over what to redact</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="rd-canvas"></canvas></div>
+      <div class="coord-readout" id="rd-readout">0 boxes marked</div>
+      <div class="hint">Drag on the page to draw a black-out box. Every page is permanently flattened to an image, so redacted text can never be recovered by copy-pasting or a PDF editor.</div>
+      <div class="action-row"><button class="btn-secondary" id="rd-undo-btn">Undo last box</button><button class="btn-secondary" id="rd-clear-btn">Clear all boxes</button></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="rd-apply-btn" disabled><div class="spinner" id="rd-spinner"></div><svg width="15" height="15"><use href="#ic-redact"></use></svg><span id="rd-btn-text">Redact & download</span></button></div>
+    <div class="progress-card" id="rd-progress"><div class="progress-top"><span class="progress-status">Redacting...</span><span class="progress-pct" id="rd-progress-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="rd-progress-fill"></div></div></div>
+  </div>
+
+  <div class="tool-view" id="view-editPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="editPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload a PDF</div><div class="wcard-body">
+      <div class="dropzone" id="ep-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop a PDF here, or click to browse</div><div class="drop-sub">Click any existing text to change it, or click empty space to add new text.</div></div>
+      <input type="file" id="ep-input" accept="application/pdf">
+      <div class="list-label mono" id="ep-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="ep-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Click text to edit, or click blank space to add text</div><div class="wcard-body">
+      <div class="aspect-row" id="ep-page-nav" style="margin-bottom:12px;">
+        <button class="btn-secondary" id="ep-prev-btn">&larr; Prev page</button>
+        <span class="list-label mono" id="ep-page-indicator" style="align-self:center;">Page 1</span>
+        <button class="btn-secondary" id="ep-next-btn">Next page &rarr;</button>
+      </div>
+      <div class="sig-preview-wrap" id="ep-preview-wrap" style="width:100%;">
+        <img id="ep-preview-page" alt="Page preview">
+        <div id="ep-items-layer"></div>
+      </div>
+      <div class="hint" id="ep-hint">Click on existing text to edit it in place, or click any blank area to drop in new text. Drag any text box to reposition it.</div>
+    </div></div>
+    <div class="wcard" id="ep-props-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>3 — Text formatting</div><div class="wcard-body">
+      <div class="field"><label>Content</label><textarea id="ep-text-input" rows="2" style="width:100%; font-family: inherit; font-size:14px; padding:10px; border-radius:8px; border:1px solid var(--line); background: var(--paper-soft); color: var(--ink); resize:vertical;"></textarea></div>
+      <div class="settings-grid" style="margin-top:12px;">
+        <div class="field"><label>Font</label><select id="ep-font"><option value="Helvetica">Helvetica</option><option value="TimesRoman">Times Roman</option><option value="Courier">Courier</option></select></div>
+        <div class="field"><label>Size</label><div class="range-row"><input type="range" id="ep-size" min="6" max="72" value="14"><span class="range-val" id="ep-size-val">14</span></div></div>
+        <div class="field"><label>Colour</label><input type="color" id="ep-color" value="#1c1714"></div>
+        <div class="field"><label>Style</label><div class="aspect-row" style="margin:0;"><button class="tab" id="ep-bold-btn"><b>B</b></button><button class="tab" id="ep-italic-btn"><i>I</i></button></div></div>
+      </div>
+      <div class="action-row" style="margin-top:14px;"><button class="btn-secondary" id="ep-delete-item-btn">Delete this text</button></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="ep-apply-btn" disabled><div class="spinner" id="ep-spinner"></div><svg width="15" height="15"><use href="#ic-editpdf"></use></svg><span id="ep-btn-text">Save changes & download</span></button></div>
+  </div>
+
+  <div class="tool-view" id="view-crop">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="crop"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>1 — Upload images</div><div class="wcard-body">
+      <div class="dropzone" id="crop-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop images here, or click to browse</div><div class="drop-sub">The first image sets the crop frame — it is applied to every image you add.</div></div>
+      <input type="file" id="crop-input" multiple accept="image/*">
+      <div class="list-label mono" id="crop-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="wcard" id="crop-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>2 — Draw your crop frame</div><div class="wcard-body">
+      <div class="aspect-row" id="crop-aspects"></div>
+      <div class="canvas-wrap"><canvas id="crop-canvas" width="640" height="420"></canvas></div>
+      <div class="coord-readout" id="crop-readout"></div>
+      <div class="hint">Drag inside the box to move it, drag a corner to resize it.</div>
+    </div></div>
+    <div class="action-row">
+      <button class="btn-primary" id="crop-apply-btn" disabled><div class="spinner" id="crop-spinner"></div><svg width="15" height="15" id="crop-btn-icon"><use href="#ic-crop"></use></svg><span id="crop-btn-text">Apply crop to all images</span></button>
+      <button class="btn-secondary" id="crop-clear-btn" style="display:none;">Clear all</button>
+    </div>
+    <div class="progress-card" id="crop-progress"><div class="progress-top"><span class="progress-status" id="crop-progress-status">Cropping...</span><span class="progress-pct" id="crop-progress-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="crop-progress-fill"></div></div></div>
+    <div class="results-section" id="crop-results"><div class="stats-grid" id="crop-stats"></div><button class="download-all-btn" id="crop-download-all"><svg width="14" height="14"><use href="#ic-download"></use></svg> Download all (.zip)</button><div id="crop-results-list"></div></div>
+  </div>
+
+  <div class="tool-view" id="view-meme">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="meme"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Image</div><div class="wcard-body">
+      <div class="dropzone" id="meme-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop an image here, or click to browse</div><div class="drop-sub">One image at a time <span>JPG</span><span>PNG</span><span>WEBP</span></div></div>
+      <input type="file" id="meme-input" accept="image/*">
+    </div></div>
+    <div class="wcard" id="meme-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>Caption it</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="meme-canvas"></canvas></div>
+      <div class="settings-grid" style="margin-top:16px;">
+        <div class="field"><label>Top text</label><input type="text" id="meme-top" placeholder="ONE DOES NOT SIMPLY"></div>
+        <div class="field"><label>Bottom text</label><input type="text" id="meme-bottom" placeholder="SKIP THE README"></div>
+        <div class="field"><label>Text size</label><div class="range-row"><input type="range" id="meme-size" min="4" max="16" value="8"><span class="range-val" id="meme-size-val">8%</span></div></div>
+        <div class="field"><label>Text colour</label><input type="color" id="meme-color" value="#ffffff"></div>
+        <div class="field"><label>Outline colour</label><input type="color" id="meme-stroke" value="#000000"></div>
+      </div>
+      <div class="action-row"><button class="btn-primary" id="meme-download-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Download meme</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-photoeditor">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="photoeditor"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Image</div><div class="wcard-body">
+      <div class="dropzone" id="pe-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop an image here, or click to browse</div><div class="drop-sub">Adjust, apply a preset, add a caption, export.</div></div>
+      <input type="file" id="pe-input" accept="image/*">
+    </div></div>
+    <div class="wcard" id="pe-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>Edit</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="pe-canvas"></canvas></div>
+      <div class="aspect-row" id="pe-presets"></div>
+      <div class="settings-grid" style="margin-top:6px;">
+        <div class="field"><label>Brightness</label><div class="range-row"><input type="range" id="pe-brightness" min="-60" max="60" value="0"><span class="range-val" id="pe-brightness-val">0</span></div></div>
+        <div class="field"><label>Contrast</label><div class="range-row"><input type="range" id="pe-contrast" min="-60" max="60" value="0"><span class="range-val" id="pe-contrast-val">0</span></div></div>
+        <div class="field"><label>Saturation</label><div class="range-row"><input type="range" id="pe-saturation" min="-100" max="100" value="0"><span class="range-val" id="pe-saturation-val">0</span></div></div>
+        <div class="field"><label>Soft focus</label><div class="range-row"><input type="range" id="pe-blur" min="0" max="8" value="0"><span class="range-val" id="pe-blur-val">0px</span></div></div>
+      </div>
+      <div class="settings-grid" style="margin-top:16px;">
+        <div class="field"><label>Caption (optional)</label><input type="text" id="pe-caption" placeholder="Add a line of text..."></div>
+        <div class="field"><label>Caption position</label><select id="pe-caption-pos"><option value="bc" selected>Bottom centre</option><option value="bl">Bottom left</option><option value="br">Bottom right</option><option value="tc">Top centre</option></select></div>
+      </div>
+      <div class="action-row"><button class="btn-secondary" id="pe-reset-btn">Reset adjustments</button><button class="btn-primary" id="pe-download-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Download photo</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-blur">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="blur"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Image</div><div class="wcard-body">
+      <div class="dropzone" id="blur-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop an image here, or click to browse</div><div class="drop-sub">Draw a box over each face, plate or detail you want to hide.</div></div>
+      <input type="file" id="blur-input" accept="image/*">
+    </div></div>
+    <div class="wcard" id="blur-editor-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>Mark regions to hide</div><div class="wcard-body">
+      <div class="canvas-wrap"><canvas id="blur-canvas"></canvas></div>
+      <div class="settings-grid" style="margin-top:16px;">
+        <div class="field"><label>Mode</label><select id="blur-mode"><option value="pixelate" selected>Pixelate</option><option value="blur">Blur</option></select></div>
+        <div class="field"><label>Strength</label><div class="range-row"><input type="range" id="blur-strength" min="4" max="40" value="18"><span class="range-val" id="blur-strength-val">18</span></div></div>
+      </div>
+      <div class="action-row"><button class="btn-secondary" id="blur-undo-btn">Undo last box</button><button class="btn-secondary" id="blur-clear-btn">Clear all boxes</button><button class="btn-primary" id="blur-download-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Download image</button></div>
+      <div class="hint" id="blur-count">0 regions marked</div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-html2img">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="html2img"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>HTML / CSS</div><div class="wcard-body">
+      <textarea class="code-input" id="h2i-code"><div style="width:600px;height:300px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff4d2e,#e0a435);font-family:sans-serif;color:white;"><h1 style="font-size:40px;">Hello, image!</h1></div></textarea>
+      <div class="settings-grid" style="margin-top:16px;">
+        <div class="field"><label>Canvas width (px)</label><input type="number" id="h2i-width" value="600" min="50" max="3000"></div>
+        <div class="field"><label>Canvas height (px)</label><input type="number" id="h2i-height" value="300" min="50" max="3000"></div>
+        <div class="field"><label>Background</label><input type="color" id="h2i-bg" value="#ffffff"></div>
+        <div class="field"><label>Export format</label><select id="h2i-format"><option value="png">PNG</option><option value="jpeg">JPG</option></select></div>
+      </div>
+      <div class="action-row"><button class="btn-secondary" id="h2i-preview-btn">Update preview</button><button class="btn-primary" id="h2i-capture-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Capture as image</button></div>
+      <iframe class="preview-frame" id="h2i-frame"></iframe>
+    </div></div>
+  </div>
+  <div class="tool-view" id="view-qrcode">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="qrcode"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Content</div><div class="wcard-body">
+      <div class="field"><label>Text or URL</label><input type="text" id="qr-text" value="https://bug-builds.github.io/Edit-images-and-pdf-tool/" placeholder="https://example.com"></div>
+      <div class="settings-grid" style="margin-top:16px;">
+        <div class="field"><label>Foreground colour</label><input type="color" id="qr-fg" value="#1c1714"></div>
+        <div class="field"><label>Background colour</label><input type="color" id="qr-bg" value="#ffffff"></div>
+        <div class="field"><label>Size (px)</label><input type="number" id="qr-size" value="600" min="120" max="2000"></div>
+        <div class="field"><label>Error correction</label><select id="qr-ecc"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
+      </div>
+      <div class="qr-preview-wrap"><canvas id="qr-canvas" width="240" height="240"></canvas></div>
+      <div class="action-row"><button class="btn-primary" id="qr-download-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Download PNG</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-palette">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="palette"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Image</div><div class="wcard-body">
+      <div class="dropzone" id="palette-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop an image here, or click to browse</div><div class="drop-sub">We'll pull the dominant colours straight out of it <span>JPG</span><span>PNG</span><span>WEBP</span></div></div>
+      <input type="file" id="palette-input" accept="image/*">
+    </div></div>
+    <div class="wcard" id="palette-result-card" style="display:none;"><div class="wcard-header"><span class="dot"></span>Palette</div><div class="wcard-body">
+      <div class="settings-grid"><div class="field"><label>Number of colours</label><div class="range-row"><input type="range" id="palette-count" min="3" max="10" value="6"><span class="range-val" id="palette-count-val">6</span></div></div></div>
+      <div class="swatch-grid" id="palette-swatches"></div>
+      <div class="action-row"><button class="btn-secondary" id="palette-copy-btn">Copy all as CSS</button><button class="btn-primary" id="palette-download-btn"><svg width="15" height="15"><use href="#ic-download"></use></svg> Download palette PNG</button></div>
+    </div></div>
+  </div>
+
+  <div class="tool-view" id="view-nykaaPdf">
+    <button class="back-btn" onclick="backToHub()"><svg width="14" height="14"><use href="#ic-back"></use></svg> All tools</button>
+    <div class="tool-header" data-key="nykaaPdf"></div>
+    <div class="wcard"><div class="wcard-header"><span class="dot"></span>Upload Nykaa PDF</div><div class="wcard-body">
+      <div class="dropzone" id="nk-drop"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop your Nykaa PDF here, or click to browse</div><div class="drop-sub">Review the proposed changes, then download the cleaned PDF.</div></div>
+      <input type="file" id="nk-input" accept="application/pdf">
+      <div class="list-label mono" id="nk-count" style="margin-top:10px;"></div>
+    </div></div>
+    <div class="action-row"><button class="btn-primary" id="nk-btn" disabled><svg width="15" height="15"><use href="#ic-download"></use></svg><span>Download cleaned PDF</span></button></div>
+    <div class="progress-card" id="nk-progress"><div class="progress-top"><span class="progress-status">Checking pages...</span><span class="progress-pct" id="nk-pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="nk-fill"></div></div></div>
+    <div class="results-section" id="nk-results"><div class="stats-grid" id="nk-stats"></div>
+<div class="wcard"><div class="wcard-body"><strong>Review original page numbers</strong>
+<div id="nk-report" role="status"></div><button id="nk-preview" class="ps-secondary" disabled>Preview cleaned PDF ↗</button>
+<label id="nk-review" hidden><input type="checkbox" id="nk-confirm"> I reviewed the flagged pages against the original.</label></div></div></div>
+  </div>
+
+<div class="tool-view" id="view-awb">
+  <button type="button" class="back-btn" onclick="backToHub()">← All tools</button>
+  <div class="tool-header" data-key="awb"></div>
+  <section class="wcard"><div class="wcard-header">Check a dispatch list</div><div class="wcard-body">
+  <label for="awb-list">Paste one AWB per line, without a header. Use 3–80 letters, digits, hyphens or underscores, starting with a letter or digit. Case is ignored.</label>
+  <textarea id="awb-list" spellcheck="false" autocomplete="off" placeholder="NYK00482&#10;00129948&#10;NYK00482"></textarea>
+  <button class="ps-secondary" id="awb-sample">Try a sample</button><button class="ps-secondary" id="awb-clear">Clear list</button>
+  <output id="awb-summary" aria-live="polite"></output><div id="awb-details"></div></div></section>
+  <div class="action-row"><button class="btn-primary" id="awb-export" disabled>Download unique AWBs</button></div>
+</div>
+<section class="ps-guide" id="ps-guide" hidden></section>
+</div><!-- end #toolViews -->
+
+<div class="toast" id="toast"></div>
+
+
+
+<!-- Creative Studio interactions: quick search, saved tools, recent activity, and preview. -->
+<div class="command-overlay" id="commandOverlay" aria-hidden="true">
+ <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Quick launch a tool">
+  <div class="command-input-wrap"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="commandInput" type="search" placeholder="What would you like to create?" aria-label="Search tools" autocomplete="off"><kbd>ESC</kbd></div>
+  <div class="command-results" id="commandResults"></div>
+  <div class="command-footer"><span>↑↓ Navigate &nbsp; ↵ Open tool</span><span>All 30 tools, one shortcut away ✦</span></div>
+ </div>
+</div>
+
+
+
+<script src="../assets/routes.js"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/editor.js"></script>
+<script src="../assets/seller.js"></script>
+<script src="../assets/navigation.js"></script>
+</body>
+</html>

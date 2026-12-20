@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bug-builds.github.io/Edit-images-and-pdf-tool/sitemap.xml
