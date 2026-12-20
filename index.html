@@ -16,8 +16,10 @@
 <link rel="stylesheet" href="./assets/home.css">
 <link rel="stylesheet" href="./assets/editor.css">
 <link rel="stylesheet" href="./assets/studio.css">
+<link rel="stylesheet" href="./assets/light.css">
 </head>
 <body>
+<div class="boot-line" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute">
 <defs>
 <symbol id="ic-compress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5a1 1 0 01-1 1H3"/><path d="M3 3l6 6"/><path d="M15 21v-5a1 1 0 011-1h5"/><path d="M21 21l-6-6"/></g></symbol>
@@ -73,8 +75,8 @@
   <div class="studio-wrap">
     <header class="hero" id="home">
       <div class="hero-copy">
-        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> FREE BROWSER TOOLS <span class="eyebrow-spark">✳</span></div>
-        <h1>Edit images &amp; PDFs<br><span class="hero-creative">in bulk.<span class="hero-swoosh"></span></span></h1>
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 30 TOOLS  /  ONE WORKSPACE <span class="eyebrow-spark">✳</span></div>
+        <h1>Your files.<br><em>In full color.</em></h1>
         <p class="sub">Resize photos, merge PDFs and prepare shipping labels. Your files stay on your device.</p>
         <form id="ps-search" class="hero-search" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
@@ -84,44 +86,50 @@
         <div class="hero-links"><a href="./compress-image/" data-route="compress">Compress images</a><a href="./merge-pdf/" data-route="mergePdf">Merge PDFs</a><a href="#seller">Seller tools ↓</a></div>
         <div class="hero-trust"><span><b>30</b> free tools</span><i></i><span><b>100%</b> browser-based</span><i></i><span>No sign-up</span></div>
       </div>
-      <div class="hero-art" aria-label="Interactive example of a photo background being removed">
-        <span class="art-doodle art-doodle-star">✳</span><span class="art-doodle art-doodle-ring"></span>
-        <div class="art-top-pill"><span class="art-top-dot"></span> Background remover</div>
-        <div class="art-window">
-          <div class="art-window-top"><div class="traffic"><i></i><i></i><i></i></div><span class="window-title">Creative canvas / remove bg</span><span class="window-action">✦</span></div>
-          <div class="art-compare" id="artCompare" style="--reveal:54%">
-            <div class="compare-before"><span class="compare-tag">Before</span><span class="compare-sun"></span><span class="compare-hill hill-one"></span><span class="compare-hill hill-two"></span><svg class="flower-art" viewBox="0 0 320 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="159" cy="191" rx="104" ry="12" fill="#6250b6" opacity=".11"/>
-<path d="M137 105 C147 87 165 87 183 105 L174 187 Q157 200 142 187 Z" fill="#f8b9a4"/>
-<path d="M135 107 L185 107 L181 122 L139 122 Z" fill="#ed8d78"/>
-<path d="M153 105 Q148 63 124 42 M161 104 Q166 55 185 27 M166 108 Q201 65 221 61" fill="none" stroke="#2e7867" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M147 85 Q107 92 105 70 Q126 62 147 85Z" fill="#459982"/><path d="M162 70 Q139 37 150 20 Q176 40 162 70Z" fill="#367d6b"/><path d="M175 88 Q197 82 202 103 Q180 105 175 88Z" fill="#64b49c"/>
-<g transform="translate(122 40)"><ellipse rx="16" ry="29" fill="#ef8c79" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f5ad8f" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e67a79" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1a16c" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9c9a4" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffde8a"/></g>
-<g transform="translate(187 25) scale(.82)"><ellipse rx="16" ry="29" fill="#e5a1d7" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d87db8" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1c0e0" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d084c2" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e7a1d7" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffdf86"/></g>
-<g transform="translate(221 59) scale(.65)"><ellipse rx="16" ry="29" fill="#ffca72" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#eaa14c" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f7d896" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f6b76a" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9d38a" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#bf6f47"/></g>
-<path d="M148 121 Q156 127 171 118" stroke="#fff4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-</svg></div>
-            <div class="compare-after"><span class="compare-tag after-tag">After</span><svg class="flower-art" viewBox="0 0 320 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="159" cy="191" rx="104" ry="12" fill="#6250b6" opacity=".11"/>
-<path d="M137 105 C147 87 165 87 183 105 L174 187 Q157 200 142 187 Z" fill="#f8b9a4"/>
-<path d="M135 107 L185 107 L181 122 L139 122 Z" fill="#ed8d78"/>
-<path d="M153 105 Q148 63 124 42 M161 104 Q166 55 185 27 M166 108 Q201 65 221 61" fill="none" stroke="#2e7867" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M147 85 Q107 92 105 70 Q126 62 147 85Z" fill="#459982"/><path d="M162 70 Q139 37 150 20 Q176 40 162 70Z" fill="#367d6b"/><path d="M175 88 Q197 82 202 103 Q180 105 175 88Z" fill="#64b49c"/>
-<g transform="translate(122 40)"><ellipse rx="16" ry="29" fill="#ef8c79" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f5ad8f" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e67a79" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1a16c" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9c9a4" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffde8a"/></g>
-<g transform="translate(187 25) scale(.82)"><ellipse rx="16" ry="29" fill="#e5a1d7" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d87db8" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f1c0e0" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#d084c2" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#e7a1d7" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#ffdf86"/></g>
-<g transform="translate(221 59) scale(.65)"><ellipse rx="16" ry="29" fill="#ffca72" transform="rotate(0) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#eaa14c" transform="rotate(72) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f7d896" transform="rotate(144) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f6b76a" transform="rotate(216) translate(0 -17)"/><ellipse rx="16" ry="29" fill="#f9d38a" transform="rotate(288) translate(0 -17)"/><circle r="12" fill="#bf6f47"/></g>
-<path d="M148 121 Q156 127 171 118" stroke="#fff4ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-</svg></div>
-            <div class="compare-divider"><span class="compare-handle">↔</span></div>
-            <input class="compare-control" id="compareControl" type="range" min="5" max="95" value="54" aria-label="Move to compare original and transparent background" />
-          </div>
-          <div class="art-window-bottom"><span><i class="canvas-live"></i> Preview ready</span><span>PNG · Transparent</span></div>
-        </div>
-        <div class="art-floating-left"><span class="float-check">✓</span><span><b>Background removed!</b><small>That looks lovely</small></span></div>
-        <div class="art-floating-right"><span class="mini-spark">✦</span> Saved locally</div>
-        <span class="art-doodle art-doodle-burst">✧</span>
-      </div>
-    </header>
+      <div class="lens">
+ <div class="window-light">
+  <div class="demo-label"><b><i></i> Background remover</b><button id="motion-toggle" type="button">Pause motion</button></div>
+  <div class="compare-light">
+   <div class="scene"></div>
+   <div class="product"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 500 400" id="headset" role="img" aria-label="Violet over-ear headphones">
+<defs>
+<linearGradient id="band" x2="1" y2=".25"><stop stop-color="#3f308c"/><stop offset=".12" stop-color="#9685f8"/><stop offset=".28" stop-color="#ebeaff"/><stop offset=".54" stop-color="#bdaeff"/><stop offset=".87" stop-color="#806be8"/><stop offset="1" stop-color="#443585"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#483e73"/><stop offset=".34" stop-color="#fcfdff"/><stop offset=".67" stop-color="#a1a5cb"/><stop offset="1" stop-color="#433e75"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#faf9ff"/><stop offset=".24" stop-color="#b5aafa"/><stop offset=".54" stop-color="#907de7"/><stop offset=".9" stop-color="#5743ac"/><stop offset="1" stop-color="#bdb5ff"/></linearGradient>
+<radialGradient id="cushion" cx=".73" cy=".42" r=".67"><stop stop-color="#282044"/><stop offset=".53" stop-color="#4b3d81"/><stop offset=".69" stop-color="#7561bc"/><stop offset=".86" stop-color="#4c398f"/><stop offset="1" stop-color="#261f53"/></radialGradient>
+<radialGradient id="cup" cx=".3" cy=".1" r=".95"><stop stop-color="#dfdcff"/><stop offset=".55" stop-color="#b5a4ff"/><stop offset=".9" stop-color="#9582f8"/><stop offset="1" stop-color="#7460d1"/></radialGradient>
+<g id="ear">
+<rect x="-10" y="-106" width="20" height="79" rx="9" fill="url(#metal)"/>
+<rect x="-16" y="-83" width="32" height="47" rx="12" fill="url(#rim)"/>
+<rect x="-11" y="-78" width="22" height="36" rx="9" fill="#574a95"/>
+<rect x="-8" y="-76" width="16" height="31" rx="8" fill="url(#metal)"/>
+<ellipse cx="35" cy="14" rx="48" ry="78" fill="url(#cushion)"/>
+<ellipse cx="47" cy="14" rx="25" ry="55" fill="#211b41"/>
+<ellipse cx="42" cy="14" rx="21" ry="49" fill="#382e68"/>
+<ellipse cx="50" cy="12" rx="30" ry="63" fill="none" stroke="#beb2ff" stroke-width=".7" opacity=".45"/>
+<rect x="-37" y="-60" width="79" height="144" rx="39" fill="url(#rim)" stroke="#7d68d4"/>
+<ellipse cx="-9" cy="12" rx="42" ry="70" fill="url(#rim)" stroke="#e1dfff" stroke-width="1.6"/>
+<ellipse cx="-12" cy="12" rx="36" ry="61" fill="url(#cup)" stroke="#6c5eb9"/>
+<path d="M-40 35Q-55-37-7-46" fill="none" stroke="#f4edff" stroke-width="2" opacity=".65"/>
+<path d="M-24 5l15-7v20l-15 7zM-17 9l15-7v20l-15 7z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
+</g></defs>
+<g transform="rotate(-16 250 200)">
+<path d="M111 204C60-12 425-21 391 202" stroke="#463987" fill="none" stroke-width="38" stroke-linecap="round"/>
+<path d="M108 194C65-24 428-28 393 190" stroke="url(#band)" fill="none" stroke-width="31" stroke-linecap="round"/>
+<path d="M94 191C52-37 443-42 407 189" stroke="#e3dfff" opacity=".7" fill="none" stroke-width="2"/>
+<path d="M143 117C190 34 305 32 357 106" stroke="#443776" stroke-width="11" stroke-linecap="round" fill="none"/>
+<use href="#ear" transform="translate(140 264) rotate(-23)"/>
+<use href="#ear" transform="translate(364 263) rotate(22) scale(-1 1)"/>
+</g></svg>
+</div>
+   <div class="light-divider"><span>↔</span></div>
+   <span class="from">Original</span><span class="to">Transparent</span>
+   <input type="range" min="2" max="98" value="46" id="split-demo" aria-label="Compare original and transparent backgrounds">
+  </div>
+  <div class="demo-label"><span>Drag to compare</span><button class="demo-launch" data-open-tool="removebg">Try this tool ↗</button></div>
+ </div>
+</div>
+</header>
 
     <section id="seller" aria-label="Seller tools">
       <header><small>SELLER TOOLS</small><h2>Check orders<br>before you pack.</h2></header>
@@ -904,6 +912,7 @@
 <script src="./assets/studio.js"></script>
 <script src="./assets/editor.js"></script>
 <script src="./assets/seller.js"></script>
+<script src="./assets/motion.js"></script>
 <script src="./assets/navigation.js"></script>
 </body>
 </html>

@@ -159,7 +159,7 @@ function buildGenericView(key){
     (tool.renderPreview?'<div class="wcard"><div class="wcard-header"><span class="dot"></span>Live preview</div><div class="wcard-body"><div class="canvas-wrap"><canvas class="preview-canvas"></canvas></div><div class="hint">Preview shows your first uploaded image.</div></div></div>':'')+
     '<div class="wcard"><div class="wcard-header"><span class="dot"></span>Settings</div><div class="wcard-body"><div class="settings-grid">'+tool.fields.map(fieldHtml).join('')+'</div></div></div>'+
     '<div class="wcard"><div class="wcard-header"><span class="dot"></span>Upload</div><div class="wcard-body">'+
-      '<div class="dropzone"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop images here, or click to browse</div><div class="drop-sub">Add as many as you like <span>JPG</span><span>PNG</span><span>WEBP</span></div></div>'+
+      '<div class="dropzone"><div class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></div><div class="drop-title">Drop images here or choose files</div><div class="drop-sub">Add as many as you like <span>JPG</span><span>PNG</span><span>WEBP</span></div></div>'+
       '<input type="file" class="file-input" multiple accept="image/*">'+
       '<div class="list-label mono file-count" style="display:block;margin-top:12px;"></div><div class="file-list" style="margin-top:4px;"></div>'+
     '</div></div>'+
@@ -192,6 +192,7 @@ function wireGenericView(key,view,tool){
   fileInput.addEventListener('change',function(){ addFiles(fileInput.files); fileInput.value=''; });
   clearBtn.addEventListener('click',function(){ state.files=[]; state.resultBlobs=[]; state.resultNames=[]; state.previewImg=null; view.querySelector('.results-section').style.display='none'; syncControls(); renderFileList(); });
   processBtn.addEventListener('click',async function(){
+    if(!state.files.length)return;
     var settings=collectSettings(tool,view);
     processBtn.disabled=true; spinner.style.display='block'; btnText.textContent='Processing...';
     var progressCard=view.querySelector('.progress-card'),progressFill=view.querySelector('.progress-fill'),progressPct=view.querySelector('.progress-pct'),progressStatus=view.querySelector('.progress-status');
@@ -199,6 +200,9 @@ function wireGenericView(key,view,tool){
     var resultsList=view.querySelector('.results-list'); resultsList.innerHTML='';
     view.querySelector('.results-section').style.display='none'; view.querySelector('.stats-grid').innerHTML='';
     state.resultBlobs=[]; state.resultNames=[];
+    view.querySelector('.pro-status').textContent='Processing locally…';
+    view.querySelector('.pro-layout').inert=true;
+    await new Promise(resolve=>setTimeout(resolve,20));
     var total=state.files.length,totalOrig=0,totalNew=0;
     for(var i=0;i<total;i++){
       var file=state.files[i]; progressStatus.textContent='Processing '+(i+1)+' of '+total+'...';
@@ -219,10 +223,12 @@ function wireGenericView(key,view,tool){
       } else { row.innerHTML='<div class="result-info"><div class="result-name" style="color:var(--danger);">'+esc(file.name)+'</div><div class="result-meta">Could not process this file</div></div>'; }
       resultsList.appendChild(row);
     }
+    view.querySelector('.pro-layout').inert=false;
     progressCard.style.display='none'; spinner.style.display='none'; btnText.textContent=CARD_META[key].title; processBtn.disabled=false;
     var statsGrid=view.querySelector('.stats-grid'); var savedPct=totalOrig>0?Math.round((1-totalNew/totalOrig)*100):0;
     statsGrid.innerHTML='<div class="stat-card"><div class="stat-value">'+total+'</div><div class="stat-label">Files processed</div></div><div class="stat-card"><div class="stat-value">'+fmtKB(totalOrig)+'</div><div class="stat-label">Original size</div></div><div class="stat-card"><div class="stat-value">'+fmtKB(totalNew)+'</div><div class="stat-label">New size</div></div><div class="stat-card"><div class="stat-value'+(savedPct>0?' green':'')+'">'+( savedPct>=0?'-':'+')+Math.abs(savedPct)+'%</div><div class="stat-label">Size change</div></div>';
     view.querySelector('.results-section').style.display='block';
+    view.dispatchEvent(new Event('ps-complete'));
   });
   view.querySelector('.download-all-btn').addEventListener('click',function(){ if(state.resultBlobs.length===0) return; if(state.resultBlobs.length===1){ triggerDownload(state.resultBlobs[0],state.resultNames[0]); return; } var items=state.resultBlobs.map(function(b,i){ return {blob:b,name:state.resultNames[i]}; }); downloadAllZip(items,key+'-images.zip'); });
 }

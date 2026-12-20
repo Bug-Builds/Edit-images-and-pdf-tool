@@ -18,17 +18,17 @@ function makeShell(view,key){
  const body=elm('div','pro-body');const bar=elm('div','pro-workbar','<div class="pro-workbar-left"><strong>Workspace</strong><span class="pro-workbar-divider"></span><small>Set up and edit your files</small></div><span class="pro-status">No files selected</span>');
  const layout=elm('div','pro-layout');const center=elm('main','pro-center');const inspector=elm('aside','pro-inspector');inspector.setAttribute('aria-label','Editing controls');const results=elm('section','pro-results');results.setAttribute('aria-label','Results and downloads');
  layout.append(center,inspector);body.append(bar,layout,results);shell.append(rail,body);view.prepend(header,shell);
- rail.append(navItem('Canvas','workspace',()=>center,true),navItem('Options','controls',()=>inspector,false),navItem('Export','exports',()=>results.children.length?results:inspector,false));
+ rail.append(navItem('Files','workspace',()=>center,true),navItem('Settings','controls',()=>inspector,false),navItem('Results','exports',()=>Array.from(results.children).some(x=>x.offsetHeight)?results:inspector,false));
  return {view,header,body,center,inspector,results,status:bar.querySelector('.pro-status')};
 }
-function addInspectorCard(ui){const c=elm('div','pro-controls-group');c.appendChild(elm('div','pro-controls-title','<h3>Export & actions</h3><span>When you are ready</span>'));const content=elm('div','pro-action-area');c.appendChild(content);ui.inspector.appendChild(c);return content;}
+function addInspectorCard(ui){const c=elm('div','pro-controls-group');c.appendChild(elm('div','pro-controls-title','<h3>Export</h3><span></span>'));const content=elm('div','pro-action-area');c.appendChild(content);ui.inspector.appendChild(c);return content;}
 function addGenericStage(ui,key,liveCard,uploadCard){
- const stage=elm('div','pro-panel pro-preview-stage');stage.appendChild(titlebar('Your preview','LIVE CANVAS'));
+ const stage=elm('div','pro-panel pro-preview-stage');stage.appendChild(titlebar('Image preview','LIVE CANVAS'));
  const stageBody=elm('div','pro-stage-body');const blank=elm('div','pro-empty-state','<span class="pro-empty-symbol">'+ICONS.image+'</span><strong>Ready when you are</strong><p>Your first image will appear here as soon as you add it.</p>');stageBody.appendChild(blank);
  if(liveCard){const canvas=liveCard.querySelector('.preview-canvas');const canvasWrap=canvas?canvas.closest('.canvas-wrap'):null;if(canvasWrap){canvasWrap.classList.add('pro-existing-canvas');stageBody.appendChild(canvasWrap);canvasWrap.style.display='none';}}
  stage.appendChild(stageBody);const foot=elm('div','pro-stage-foot','<span>PREVIEW / ORIGINAL</span><em>Waiting for a file</em>');stage.appendChild(foot);ui.center.appendChild(stage);
  const drop=uploadCard?uploadCard.querySelector('.dropzone'):null;const originalBody=drop?uploadCard.querySelector('.wcard-body'):null;const input=uploadCard?uploadCard.querySelector('.file-input'):null;
- let current=null,url=null;function refresh(){const state=toolState[key];if(!state)return;const file=state.files[0]||null;const has=state.files.length>0;ui.view.classList.toggle('pro-has-files',has);ui.status.classList.toggle('has-input',has);ui.status.textContent=has?state.files.length+' file'+(state.files.length===1?'':'s')+' selected':'Ready to add files';foot.querySelector('em').textContent=has?file.name:'Add an image to begin';if(uploadCard&&drop&&originalBody){uploadCard.style.display=has?'':'none';if(has&&drop.parentElement!==originalBody)originalBody.insertBefore(drop,input);if(!has&&drop.parentElement!==stageBody)stageBody.appendChild(drop);}
+ let current=null,url=null;function refresh(){const state=toolState[key];if(!state)return;const file=state.files[0]||null;const has=state.files.length>0;ui.view.classList.toggle('pro-has-files',has);ui.status.classList.toggle('has-input',has);ui.status.textContent=has?state.files.length+' file'+(state.files.length===1?'':'s')+' selected':'Choose images to begin';foot.querySelector('em').textContent=has?file.name:'Add an image to begin';if(uploadCard&&drop&&originalBody){uploadCard.style.display=has?'':'none';if(has&&drop.parentElement!==originalBody)originalBody.insertBefore(drop,input);if(!has&&drop.parentElement!==stageBody)stageBody.appendChild(drop);}
  blank.style.display=(has||drop)?'none':'';if(current!==file){current=file;if(url){URL.revokeObjectURL(url);url=null;}let img=stageBody.querySelector('img.pro-image');if(img)img.remove();const wrap=stageBody.querySelector('.pro-existing-canvas');blank.style.display=(has||drop)?'none':'';if(wrap)wrap.style.display=has?'':'none';if(file&&!wrap){url=URL.createObjectURL(file);img=elm('img','pro-image');img.src=url;img.alt='Preview of '+file.name;stageBody.append(img);} }
  }
  const list=ui.view.querySelector('.file-list');if(list){new MutationObserver(refresh).observe(list,{childList:true});}const fileInput=ui.view.querySelector('.file-input');if(fileInput){fileInput.addEventListener('change',()=>setTimeout(refresh,0));}ui.view.addEventListener('click',e=>{if(e.target.closest('.clear-btn,.remove-btn'))setTimeout(refresh,0)});refresh();
@@ -65,6 +65,7 @@ function mountCustom(ui,key,nodes){let action=null,settingsCount=0,mainCount=0;
 function decorate(key){const view=document.getElementById('view-'+key);if(!view||view.dataset.proV4)return;view.dataset.proV4='1';const nodes=Array.from(view.children).filter(e=>e.classList&&!e.classList.contains('back-btn')&&!e.classList.contains('tool-header'));
  const ui=makeShell(view,key);
  if(typeof GENERIC_TOOLS!=='undefined'&&GENERIC_TOOLS[key])mountGeneric(ui,key,nodes);else mountCustom(ui,key,nodes);
+ window.enhanceLight(view,key);
 }
 const original=openTool;openTool=function(key){original(key);decorate(key);};window.openTool=openTool;
 })();
