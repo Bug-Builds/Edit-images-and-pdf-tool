@@ -1,37 +1,99 @@
-
+/* Local dispatch desk and keyboard-searchable library */
 (function(){
- 'use strict';
- var store = function(key,fallback){try {var data=JSON.parse(localStorage.getItem(key));return Array.isArray(data)?data:fallback;}catch(e){return fallback;}};
- var saved=store('proofsheet-saved-tools',[]),recent=store('proofsheet-recent-tools',[]),favOnly=false;
- var search=document.getElementById('toolSearch'),results=document.getElementById('commandResults'),cmdInput=document.getElementById('commandInput'),overlay=document.getElementById('commandOverlay');
- var allKeys=CARD_ORDER_IMG.concat(CARD_ORDER_PDF,["awb"]);
- var cursor=0,shownKeys=[];
- function persist(key,items){try{localStorage.setItem(key,JSON.stringify(items));}catch(e){}}
- function updatePins(){document.querySelectorAll('.favorite-pin').forEach(function(b){var active=saved.indexOf(b.dataset.fav)!==-1;b.classList.toggle('saved',active);b.setAttribute('aria-pressed',active?'true':'false');b.textContent=active?'★':'☆';b.title=active?'Remove from saved':'Save this tool';});}
- window.psToggleFavorite=function(key){var at=saved.indexOf(key);if(at>=0)saved.splice(at,1);else saved.push(key);persist('proofsheet-saved-tools',saved);updatePins();if(favOnly)applySavedFilter();};
- function applySavedFilter(){var visible=0;document.querySelectorAll('#toolGrid .tool-card').forEach(function(card){if(favOnly && saved.indexOf(card.dataset.key)===-1){card.style.display='none';}if(card.style.display!=='none')visible++;});var empty=document.getElementById('searchEmpty');if(empty)empty.classList.toggle('show',visible===0);updateStatus(visible);}
- function updateStatus(count){var el=document.getElementById('gridStatus');if(!el)return;var n=typeof count==='number'?count:Array.from(document.querySelectorAll('#toolGrid .tool-card')).filter(function(c){return c.style.display!=='none';}).length;el.textContent=n+' '+(currentMode==='pdf'?'PDF':currentMode==='seller'?'seller':'image')+' tools'+(favOnly?' · saved only':'');}
- function applyCurrentFilters(){if(search)search.dispatchEvent(new Event('input',{bubbles:true}));else applySavedFilter();}
- var favButton=document.getElementById('favoriteOnly');if(favButton)favButton.addEventListener('click',function(){favOnly=!favOnly;favButton.classList.toggle('active',favOnly);favButton.setAttribute('aria-pressed',favOnly?'true':'false');favButton.querySelector('span').textContent=favOnly?'★':'☆';applyCurrentFilters();});
- if(search)search.addEventListener('input',function(){queueMicrotask(applySavedFilter);});
- var grid=document.getElementById('toolGrid');if(grid){new MutationObserver(function(){updatePins();applyCurrentFilters();}).observe(grid,{childList:true});}
- document.getElementById('filterTabs').addEventListener('click',function(e){if(e.target.closest('.tab'))setTimeout(function(){applySavedFilter();},0);});
- document.querySelector('.mode-switch').addEventListener('click',function(e){if(e.target.closest('.mode-btn'))setTimeout(function(){updatePins();applySavedFilter();},0);});
- function renderRecent(){var wrap=document.getElementById('recentPanel'),dest=document.getElementById('recentTools');if(!wrap||!dest)return;var arr=recent.filter(function(k){return CARD_META[k];}).slice(0,4);wrap.hidden=arr.length===0;dest.innerHTML=arr.map(function(k){var m=CARD_META[k];return '<button type="button" class="recent-chip" data-open-tool="'+k+'"><svg><use href="#'+m.icon+'"></use></svg>'+esc(m.title)+' <span aria-hidden="true">↗</span></button>';}).join('');}
- var nativeOpen=openTool;
- openTool=function(key){nativeOpen(key);if(!CARD_META[key])return;recent=[key].concat(recent.filter(function(k){return k!==key;})).slice(0,6);persist('proofsheet-recent-tools',recent);renderRecent();closeCommand();};
- window.openTool=openTool;renderRecent();updateStatus();
- function selectMode(mode){backToHub();var btn=document.querySelector('.mode-btn[data-mode="'+mode+'"]');if(btn)btn.click();document.getElementById('library-section').scrollIntoView({behavior:'smooth',block:'start'});}
- document.addEventListener('click',function(e){var open=e.target.closest('[data-open-tool]');if(open){e.preventDefault();openTool(open.dataset.openTool);return;}var mode=e.target.closest('[data-select-mode]');if(mode){e.preventDefault();selectMode(mode.dataset.selectMode);return;}if(e.target.closest('[data-go-library]')){e.preventDefault();backToHub();document.getElementById('library-section').scrollIntoView({behavior:'smooth',block:'start'});return;}});
- var brand=document.getElementById('brandHome');brand.addEventListener('click',function(e){e.preventDefault();backToHub();window.scrollTo({top:0,behavior:'smooth'});});
- function renderCommand(){var q=cmdInput.value.trim().toLowerCase();shownKeys=allKeys.filter(function(k){var m=CARD_META[k];return m&&(m.title.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q)||m.category.toLowerCase().includes(q));}).slice(0,10);cursor=0;results.innerHTML=shownKeys.length?shownKeys.map(function(k,i){var m=CARD_META[k];return '<button class="command-result'+(i===0?' is-active':'')+'" type="button" data-command-key="'+k+'"><span class="command-result-icon"><svg><use href="#'+m.icon+'"></use></svg></span><span><strong>'+esc(m.title)+'</strong><small>'+esc(m.category)+' · '+(k.endsWith('Pdf')||m.category==='pdf'?'PDF':'Image / design')+'</small></span><span class="command-arrow">↗</span></button>';}).join(''):'<div class="command-empty">No matching tools. Try a different keyword.</div>';}
- function openCommand(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');cmdInput.value='';renderCommand();setTimeout(function(){cmdInput.focus();},0);}
- function closeCommand(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
- document.getElementById('navSearch').addEventListener('click',openCommand);
- overlay.addEventListener('click',function(e){if(e.target===overlay)closeCommand();var button=e.target.closest('[data-command-key]');if(button)openTool(button.dataset.commandKey);});
- cmdInput.addEventListener('input',renderCommand);
- cmdInput.addEventListener('keydown',function(e){if(e.key==='Enter' && shownKeys.length){e.preventDefault();openTool(shownKeys[cursor]);}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cursor=(cursor+(e.key==='ArrowDown'?1:-1)+shownKeys.length)%Math.max(1,shownKeys.length);results.querySelectorAll('.command-result').forEach(function(el,i){el.classList.toggle('is-active',i===cursor);});var selected=results.querySelector('.is-active');if(selected)selected.scrollIntoView({block:'nearest'});}});
- document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(overlay.classList.contains('open'))closeCommand();else openCommand();}if(e.key==='Escape' && overlay.classList.contains('open'))closeCommand();});
- var compare=document.getElementById('artCompare'),control=document.getElementById('compareControl');if(control)control.addEventListener('input',function(){compare.style.setProperty('--reveal',control.value+'%');});
- var nav=document.getElementById('mainNav');window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>12);},{passive:true});
+ const preferred=['batch','removebg','compress','mergePdf','resize','nykaaPdf','awb','editPdf','crop','pdfToJpg','imgToPdf','upscale'];
+ const all=Array.from(new Set([...preferred,...Object.keys(CARD_META)]));
+ const filter={images:all.filter(k=>!['pdf','seller'].includes(CARD_META[k].category)),pdf:CARD_ORDER_PDF,seller:['nykaaPdf','awb','batch','removebg','watermark','qrcode']};
+ function read(k){try{let a=JSON.parse(localStorage.getItem('proofsheet-'+k+'-tools'));if(Array.isArray(a))return a.filter(x=>all.includes(x))}catch{}return []}
+ function write(k,a){try{localStorage.setItem('proofsheet-'+k+'-tools',JSON.stringify(a))}catch{}}
+ let saved=read('saved'),recent=read('recent'),group='all';
+ const grid=$('#toolGrid'),search=$('#toolSearch'),landing=$('#dropHome'),handoff=$('#handoff');
+ function render(){
+  const list=group==='recent'?recent:group==='saved'?saved:filter[group]||all;
+  const q=search.value.toLowerCase().trim();
+  const keys=list.filter(k=>[CARD_META[k].title,CARD_META[k].desc,k,CARD_META[k].category].join(' ').toLowerCase().includes(q));
+  $all('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.mode)));
+  grid.innerHTML=keys.map((k,i)=>{
+   const m=CARD_META[k],pin=saved.includes(k);
+   return '<article class="desk-card" style="--n:'+Math.min(i,8)+';--t:'+(['#d9eee9','#ffe3ce','#dce9fe','#ffe8a9','#e7e1fd','#f9dfe3'][all.indexOf(k)%6])+'">'+
+   '<a data-route="'+k+'" href="'+toolURL(k)+'"><span class="stamp"><svg aria-hidden="true"><use href="#'+m.icon+'"/></svg></span><h3>'+esc(m.title)+'</h3><p>'+esc(m.desc)+'</p></a>'+
+   '<button data-pin="'+k+'" aria-label="Save '+esc(m.title)+'" aria-pressed="'+pin+'">'+(pin?'★':'☆')+'</button></article>';
+  }).join('');
+  $('#searchEmpty').hidden=!!keys.length;
+  $('#searchEmpty p').textContent=q?'No matching tools. Try another category.':group==='saved'?'Star a tool to keep it here.':'Your recently opened tools will appear here.';
+ }
+ function browse(g,focus=false){
+  if($('#hub-view').style.display==='none')backToHub();
+  group=g;search.value='';render();$('#library-section').scrollIntoView({block:'start'});
+  if(focus)search.focus({preventScroll:true});
+ }
+ window.recordTool=key=>{recent=[key,...recent.filter(x=>x!==key)].slice(0,12);write('recent',recent);if(group==='recent')render()};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const {group:g,mode,pin,openTool:key}=b.dataset;
+  if(g)browse(g);
+  if(mode&&b.closest('#filters')){group=mode;search.value='';render()}
+  if(key)openTool(key);
+  if(pin){saved=saved.includes(pin)?saved.filter(x=>x!==pin):[...saved,pin];write('saved',saved);render();grid.querySelector('[data-pin="'+pin+'"]')?.focus({preventScroll:true})}
+ });
+ $('#brandHome').onclick=e=>{e.preventDefault();backToHub();group='all';search.value='';render()};
+ $('#navSearch').onclick=()=>browse('all',true);
+ document.addEventListener('keydown',e=>{
+   if(e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+   if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();browse('all',true)}
+ });
+ search.oninput=render;
+ search.onkeydown=e=>{if(e.key==='Enter')grid.querySelector('a')?.click();if(e.key==='Escape'){search.value='';render()}};
+ const source=$('#sourceFiles');
+ let pending=[],busy=false;
+ function unpick(){pending=[];handoff.hidden=true;$('#suggest').replaceChildren();$('#handoffStatus').textContent=''}
+ function offer(files){
+  if(busy)return;
+  const items=Array.from(files);
+  if(!items.length)return;
+  unpick();
+  const choices=compatibleTools(items);
+  if(!choices.length){toast('Choose a group of images or a group of PDFs separately.');return}
+  pending=items;handoff.hidden=false;
+  $('#fileSummary').textContent=(items.length===1?items[0].name:items.length+' files')+' · '+fmtKB(items.reduce((n,f)=>n+f.size,0));
+  for(const key of choices){
+   const b=document.createElement('button');b.textContent=CARD_META[key].title+' ↗';
+   b.onclick=async()=>{
+    if(busy)return;
+    busy=true;$('#handoffStatus').textContent='Preparing editor…';$('#unpick').disabled=true;
+    try{
+     if(await sendFiles(key,pending))unpick();
+    }catch{toast('Could not open these files. Choose them inside the editor or retry.')}
+    finally{busy=false;$('#unpick').disabled=false;$('#handoffStatus').textContent=''}
+   };
+   $('#suggest').appendChild(b);
+  }
+  handoff.scrollIntoView({block:'nearest'});
+ }
+ $('#chooseHome').onclick=()=>source.click();source.onchange=()=>{offer(source.files);source.value=''};
+ $('#unpick').onclick=unpick;
+ landing.ondragover=e=>{e.preventDefault();landing.classList.add('hovering')};
+ landing.ondragleave=e=>{if(!landing.contains(e.relatedTarget))landing.classList.remove('hovering')};
+ landing.ondrop=e=>{e.preventDefault();landing.classList.remove('hovering');offer(e.dataTransfer.files)};
+ document.addEventListener('paste',e=>{if($('#hub-view').style.display!=='none'&&!e.target.closest('input,textarea,[contenteditable=true]')&&e.clipboardData?.files?.length){e.preventDefault();offer(e.clipboardData.files)}});
+ document.addEventListener('DOMContentLoaded',render);
 })();
+function compatibleTools(files){
+ if(!files.length)return [];
+ if(files.every(f=>f.type==='application/pdf'))return files.length>1?['mergePdf']:['organizePdf','compressPdf','splitPdf','pdfToJpg','nykaaPdf','signPdf'];
+ if(!files.every(f=>f.type.startsWith('image/')))return [];
+ const tools=['batch','resize','compress','removebg','watermark'];
+ if(files.length===1)tools.push('photoeditor','palette');
+ if(files.every(f=>['image/png','image/jpeg'].includes(f.type)))tools.push('imgToPdf');
+ return tools;
+}
+async function sendFiles(key,files){
+ if(!compatibleTools(files).includes(key))return false;
+ const transfer=new DataTransfer();files.forEach(f=>transfer.items.add(f));
+ openTool(key);
+ const view=$('#view-'+key);
+ await view.libraries;
+ if(!view.classList.contains('active')||view.querySelector('.pro-shell').inert)return false;
+ const input=view.querySelector('input[type=file]');
+ if(!input||(!input.multiple&&files.length>1))throw Error('File selection unavailable');
+ input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));return true;
+}

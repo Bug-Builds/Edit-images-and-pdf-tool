@@ -4,6 +4,17 @@ const routes={
     "title": "Proofsheet — Free Bulk Image, PDF & Seller Tools",
     "desc": "Edit photos, merge and split PDFs, clean Nykaa labels and check duplicate AWBs in your browser. No sign-up required."
   },
+  "batch": {
+    "title": "Batch Studio Online | Proofsheet",
+    "slug": "batch-studio",
+    "desc": "Resize, convert and rename photos in one pass. Save your settings for next time. Free browser tool. No sign-up required.",
+    "related": [
+      "compress",
+      "upscale",
+      "compress"
+    ],
+    "tip": "Add your photos, select a preset, and set the longest side, format and filename prefix. Smaller images keep their original dimensions. Save settings for next time or run the batch and download the results."
+  },
   "awb": {
     "title": "Duplicate AWB Checker Online | Proofsheet",
     "slug": "duplicate-awb-checker",
@@ -20,9 +31,9 @@ const routes={
     "slug": "compress-image",
     "desc": "Shrink JPG, PNG and WEBP files down while keeping them looking sharp — pick a target size and let it find the best quality. Free browser tool. No sign-up required.",
     "related": [
+      "batch",
       "upscale",
-      "resize",
-      "crop"
+      "resize"
     ],
     "tip": "Add your photos and choose your compression settings. Compare the result sizes before saving the batch."
   },
@@ -152,9 +163,9 @@ const routes={
     "slug": "upscale-image",
     "desc": "Enlarge a photo with AI while keeping detail sharp — pick anywhere from 1.5x to 4x, entirely in your browser. Powered by Swin2SR. Free browser tool. No sign-up required.",
     "related": [
+      "batch",
       "compress",
-      "compress",
-      "resize"
+      "compress"
     ],
     "tip": "Start with one small image. Allow time for the first model download and check fine detail at full zoom."
   },

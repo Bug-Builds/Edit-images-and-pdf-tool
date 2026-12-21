@@ -24,6 +24,7 @@ function dimsForFormat(f){ return f==='jpeg'?'jpg':f; }
 
 /* ---- CARD METADATA ---- */
 var CARD_META = {
+  batch:{title:'Batch Studio',icon:'ic-organize',kind:'generic',category:'optimize',desc:'Resize, convert and rename photos in one pass. Save your settings for next time.'},
   awb: {title:'Duplicate AWB Checker',icon:'ic-check',category:'seller',kind:'custom',desc:'Check a list of shipment tracking numbers for duplicates and export unique AWBs.'},
   compress:       { title:'Compress Image',    icon:'ic-compress',  category:'optimize', kind:'generic', desc:'Shrink JPG, PNG and WEBP files down while keeping them looking sharp — pick a target size and let it find the best quality.' },
   resize:         { title:'Resize Image',      icon:'ic-resize',    category:'edit',     kind:'generic', desc:'Set exact pixel dimensions or scale by percentage, in bulk, with the aspect ratio locked or free.' },
@@ -61,61 +62,6 @@ var CARD_ORDER_PDF = ['nykaaPdf','mergePdf','imgToPdf','organizePdf','splitPdf',
 var currentMode = 'image';
 
 function headerHtml(meta){ return '<div class="card-icon"><svg><use href="#'+meta.icon+'"></use></svg></div><div><h2>'+esc(meta.title)+'</h2><p>'+esc(meta.desc)+'</p></div>'; }
-
-function buildGrid(){
-  var grid=$('#toolGrid');
-  var order=currentMode==='seller'?['nykaaPdf','awb']:currentMode==='image'?CARD_ORDER_IMG:CARD_ORDER_PDF;
-  grid.innerHTML=order.map(function(key,i){
-    var m=CARD_META[key]; var soon=m.kind==='soon';
-    return '<div class="tool-card'+(soon?' soon':'')+'" data-key="'+key+'" data-category="'+m.category+'">'+(soon?'<div class="soon-tape">Coming soon</div>':'')+
-      '<div class="card-sprocket"></div><div class="card-meta"><span>Nº '+String(i+1).padStart(2,'0')+'</span><span>'+m.category+'</span></div>'+
-      '<button class="favorite-pin" type="button" data-fav="'+key+'" aria-label="Save '+esc(m.title)+'" aria-pressed="false" title="Save this tool">☆</button>'+
-      '<div class="card-body"><div class="card-icon"><svg><use href="#'+m.icon+'"></use></svg></div><div class="card-title"><a href="'+toolURL(key)+'">'+esc(m.title)+'</a></div><div class="card-desc">'+esc(m.desc)+'</div></div></div>';
-  }).join('');
-  $all('.tool-card',grid).forEach(function(card){
-    card.addEventListener('click',function(e){
-      var key=card.dataset.key; var meta=CARD_META[key];
-      if(e.target.closest('.favorite-pin')){ window.psToggleFavorite(key); return; }
-      if(e.target.closest('a')){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();}
-      if(meta.kind==='soon'){ toast(meta.title+' is coming soon — every other tool here works right now.'); return; }
-      openTool(key);
-    });
-  });
-}
-
-function initTabs(){
-  $all('#filterTabs .tab').forEach(function(tab){
-    tab.addEventListener('click',function(){
-      $all('#filterTabs .tab').forEach(function(t){ t.classList.remove('active'); });
-      tab.classList.add('active');
-      var f=tab.dataset.filter;
-      var q=($('#toolSearch')||{}).value&&$('#toolSearch').value.trim().toLowerCase()||'';
-      var shown=0;
-      $all('.tool-card').forEach(function(card){
-        var matchCat=(f==='all'||card.dataset.category===f);
-        var title=(card.querySelector('.card-title')||{}).textContent||'';
-        var desc=(card.querySelector('.card-desc')||{}).textContent||'';
-        var matchQ=!q||title.toLowerCase().includes(q)||desc.toLowerCase().includes(q);
-        var v=matchCat&&matchQ; card.style.display=v?'':'none'; if(v) shown++;
-      });
-      var se=$('#searchEmpty'); if(se) se.classList.toggle('show',shown===0);
-    });
-  });
-  $all('.mode-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      $all('.mode-btn').forEach(function(b){ b.classList.remove('active'); });
-      this.classList.add('active');
-      currentMode=this.dataset.mode;
-      $('#filterTabs').style.display=currentMode!=='image'?'none':'flex';
-      var fw=$('#featuredWrap'); if(fw) fw.style.display=currentMode==='pdf'?'none':'';
-      if(currentMode==='image'){ $all('#filterTabs .tab').forEach(function(t){ t.classList.remove('active'); }); $('.tab[data-filter="all"]').classList.add('active'); }
-      buildGrid();
-      // Clear search
-      var si=$('#toolSearch'); if(si) si.value='';
-      var se=$('#searchEmpty'); if(se) se.classList.remove('show');
-    });
-  });
-}
 
 function openTool(key){
   if(GENERIC_TOOLS[key]) buildGenericView(key);
@@ -172,7 +118,7 @@ function buildGenericView(key){
 function readField(f,el){ if(f.type==='checkbox') return el.checked; if(f.type==='number'||f.type==='range') return parseFloat(el.value); return el.value; }
 function collectSettings(tool,view){ var s={}; tool.fields.forEach(function(f){ var el=view.querySelector('[data-field="'+f.key+'"]'); if(el) s[f.key]=readField(f,el); }); return s; }
 function updateVisibility(tool,view,settings){ tool.fields.forEach(function(f){ if(f.showIf){ var wrap=view.querySelector('[data-fieldwrap="'+f.key+'"]'); if(wrap) wrap.style.display=f.showIf(settings)?'':'none'; } }); }
-function makeOutputName(file,ext,settings,i,suffix){ if(settings.rename){ var prefix=settings.prefix||'image'; var start=parseInt(settings.startNum,10); if(isNaN(start)) start=1; return prefix+(start+i)+'.'+ext; } var base=file.name.replace(/\.[^.]+$/,''); return base+'-'+suffix+'.'+ext; }
+function makeOutputName(file,ext,settings,i,suffix){ if(settings.rename){ var prefix=(settings.prefix||'image').replace(/[^a-zA-Z0-9._ -]/g,'_').replace(/^\.+/,'_'); var start=parseInt(settings.startNum,10); if(isNaN(start)) start=1; return prefix+(start+i)+'.'+ext; } var base=file.name.replace(/\.[^.]+$/,''); return base+'-'+suffix+'.'+ext; }
 
 function wireGenericView(key,view,tool){
   var state=toolState[key];
@@ -182,9 +128,11 @@ function wireGenericView(key,view,tool){
   function onSettingsChange(){ var settings=collectSettings(tool,view); updateVisibility(tool,view,settings); view.querySelectorAll('[data-rangeval]').forEach(function(span){ var f=tool.fields.find(function(ff){ return ff.key===span.dataset.rangeval; }); var el=view.querySelector('[data-field="'+f.key+'"]'); span.textContent=el.value+(f.unit||''); }); renderFileList(); refreshPreview(); if(tool.onSettingsChange) tool.onSettingsChange(view,state,settings); }
   view.querySelectorAll('[data-field]').forEach(function(el){ el.addEventListener('input',onSettingsChange); el.addEventListener('change',onSettingsChange); });
   updateVisibility(tool,view,collectSettings(tool,view));
-  function renderFileList(){ var listEl=view.querySelector('.file-list'),countEl=view.querySelector('.file-count'); countEl.textContent=state.files.length+' file'+(state.files.length!==1?'s':'')+' selected'; var settings=collectSettings(tool,view); listEl.innerHTML=''; state.files.forEach(function(f,i){ var newName=makeOutputName(f,(tool.previewExt?tool.previewExt(settings):guessFormatFromMime(f.type)==='jpeg'?'jpg':guessFormatFromMime(f.type)),settings,i,tool.suffix); var row=document.createElement('div'); row.className='file-row'; var thumb=document.createElement('img'); thumb.className='file-thumb'; thumb.alt=''; var u=URL.createObjectURL(f); thumb.src=u; thumb.onload=function(){ URL.revokeObjectURL(u); }; var info=document.createElement('div'); info.className='file-info'; info.innerHTML='<div class="file-name">'+esc(f.name)+'</div><div class="file-meta"><span>'+fmtKB(f.size)+'</span><span class="file-new-name">→ '+esc(newName)+'</span></div>'; var rm=document.createElement('button'); rm.className='remove-btn'; rm.innerHTML='&times;'; rm.title='Remove'; (function(idx){ rm.addEventListener('click',function(){ state.files.splice(idx,1); syncControls(); renderFileList(); }); })(i); row.appendChild(thumb); row.appendChild(info); row.appendChild(rm); listEl.appendChild(row); }); }
-  function syncControls(){ var has=state.files.length>0; processBtn.disabled=!has; clearBtn.style.display=has?'':'none'; }
-  async function addFiles(list){ var arr=Array.prototype.slice.call(list).filter(function(f){ return f.type.indexOf('image/')===0; }); if(arr.length===0) return; var firstAdd=state.files.length===0; state.files=state.files.concat(arr); syncControls(); renderFileList(); if(firstAdd&&(tool.renderPreview||tool.onFirstImage)){ try{ var loaded=await loadImage(state.files[0]); state.previewImg=loaded.img; if(tool.onFirstImage) tool.onFirstImage(view,state,loaded.img); refreshPreview(); }catch(e){} } }
+  function renderFileList(){ var listEl=view.querySelector('.file-list'),countEl=view.querySelector('.file-count'); countEl.textContent=state.files.length+' file'+(state.files.length!==1?'s':'')+' selected'; var settings=collectSettings(tool,view); listEl.innerHTML=''; state.files.forEach(function(f,i){ var newName=makeOutputName(f,(tool.previewExt?tool.previewExt(settings):guessFormatFromMime(f.type)==='jpeg'?'jpg':guessFormatFromMime(f.type)),settings,i,tool.suffix); var row=document.createElement('div'); row.className='file-row'; var thumb=document.createElement('img'); thumb.className='file-thumb'; thumb.alt=''; var u=URL.createObjectURL(f); thumb.src=u; thumb.onload=function(){ URL.revokeObjectURL(u); }; var info=document.createElement('div'); info.className='file-info'; info.innerHTML='<div class="file-name">'+esc(f.name)+'</div><div class="file-meta"><span>'+fmtKB(f.size)+'</span><span class="file-new-name">→ '+esc(newName)+'</span></div>'; var rm=document.createElement('button'); rm.className='remove-btn'; rm.innerHTML='&times;'; rm.title='Remove'; (function(idx){ rm.addEventListener('click',function(){ state.files.splice(idx,1);
+    if(idx===0){state.previewImg=null;const file=state.files[0];if(file&&(tool.renderPreview||tool.onFirstImage))loadImage(file).then(({img,url})=>{URL.revokeObjectURL(url);if(state.files[0]===file){state.previewImg=img;refreshPreview()}}).catch(()=>toast('Cannot display this image.'))}
+    syncControls(); renderFileList(); }); })(i); row.appendChild(thumb); row.appendChild(info); row.appendChild(rm); listEl.appendChild(row); }); }
+  function syncControls(){ view.querySelector('.results-section').style.display='none';var has=state.files.length>0; processBtn.disabled=!has; clearBtn.style.display=has?'':'none'; }
+  async function addFiles(list){ var arr=Array.prototype.slice.call(list).filter(function(f){ return f.type.indexOf('image/')===0; }); if(arr.length===0) return; var firstAdd=state.files.length===0; state.files=state.files.concat(arr); syncControls(); renderFileList(); if(firstAdd&&(tool.renderPreview||tool.onFirstImage)){ try{ var first=state.files[0];var loaded=await loadImage(first);URL.revokeObjectURL(loaded.url);if(first!==state.files[0])return;state.previewImg=loaded.img; if(tool.onFirstImage) tool.onFirstImage(view,state,loaded.img); refreshPreview(); }catch(e){} } }
   dropzone.addEventListener('click',function(){ fileInput.click(); });
   dropzone.addEventListener('dragover',function(e){ e.preventDefault(); dropzone.classList.add('drag-over'); });
   dropzone.addEventListener('dragleave',function(){ dropzone.classList.remove('drag-over'); });
@@ -194,6 +142,7 @@ function wireGenericView(key,view,tool){
   processBtn.addEventListener('click',async function(){
     if(!state.files.length)return;
     var settings=collectSettings(tool,view);
+    if(key==='batch'&&(!Number.isInteger(settings.limit)||settings.limit<64||settings.limit>4096||(settings.rename&&(!Number.isSafeInteger(settings.startNum)||settings.startNum<0)))){toast('Use a whole size from 64 to 4096 and a non-negative starting number.');return}
     processBtn.disabled=true; spinner.style.display='block'; btnText.textContent='Processing...';
     var progressCard=view.querySelector('.progress-card'),progressFill=view.querySelector('.progress-fill'),progressPct=view.querySelector('.progress-pct'),progressStatus=view.querySelector('.progress-status');
     progressCard.style.display='block'; progressFill.style.width='0%';
@@ -202,6 +151,7 @@ function wireGenericView(key,view,tool){
     state.resultBlobs=[]; state.resultNames=[];
     view.querySelector('.pro-status').textContent='Processing locally…';
     view.querySelector('.pro-layout').inert=true;
+    try{
     await new Promise(resolve=>setTimeout(resolve,20));
     var total=state.files.length,totalOrig=0,totalNew=0;
     for(var i=0;i<total;i++){
@@ -211,6 +161,9 @@ function wireGenericView(key,view,tool){
       var row=document.createElement('div'); row.className='result-row';
       if(out&&out.blob){
         var newName=makeOutputName(file,out.ext,settings,i,tool.suffix);
+        let unique=newName,serial=2;
+        while(state.resultNames.includes(unique))unique=newName.replace(/\.[^.]+$/,ext=>'-'+(serial++)+ext);
+        newName=unique;
         state.resultBlobs.push(out.blob); state.resultNames.push(newName);
         totalOrig+=file.size; totalNew+=out.blob.size;
         var saved=Math.round((1-out.blob.size/file.size)*100);
@@ -223,8 +176,8 @@ function wireGenericView(key,view,tool){
       } else { row.innerHTML='<div class="result-info"><div class="result-name" style="color:var(--danger);">'+esc(file.name)+'</div><div class="result-meta">Could not process this file</div></div>'; }
       resultsList.appendChild(row);
     }
-    view.querySelector('.pro-layout').inert=false;
-    progressCard.style.display='none'; spinner.style.display='none'; btnText.textContent=CARD_META[key].title; processBtn.disabled=false;
+    }finally{view.querySelector('.pro-layout').inert=false;processBtn.disabled=false;spinner.style.display='none';progressCard.style.display='none'}
+    progressCard.style.display='none'; spinner.style.display='none'; btnText.textContent=key==='batch'?'Run batch':CARD_META[key].title; processBtn.disabled=false;
     var statsGrid=view.querySelector('.stats-grid'); var savedPct=totalOrig>0?Math.round((1-totalNew/totalOrig)*100):0;
     statsGrid.innerHTML='<div class="stat-card"><div class="stat-value">'+total+'</div><div class="stat-label">Files processed</div></div><div class="stat-card"><div class="stat-value">'+fmtKB(totalOrig)+'</div><div class="stat-label">Original size</div></div><div class="stat-card"><div class="stat-value">'+fmtKB(totalNew)+'</div><div class="stat-label">New size</div></div><div class="stat-card"><div class="stat-value'+(savedPct>0?' green':'')+'">'+( savedPct>=0?'-':'+')+Math.abs(savedPct)+'%</div><div class="stat-label">Size change</div></div>';
     view.querySelector('.results-section').style.display='block';
@@ -2554,41 +2507,6 @@ document.documentElement.setAttribute('data-theme','light');
 
 /* ---- INIT ---- */
 /* ---- SEARCH ---- */
-function initSearch(){
-  var input = $('#toolSearch');
-  if(!input) return;
-  input.addEventListener('input', function(){
-    var q = input.value.trim().toLowerCase();
-    var cards = $all('.tool-card');
-    var shown = 0;
-    var activeFilter = (document.querySelector('#filterTabs .tab.active')||{}).dataset && document.querySelector('.tab.active').dataset.filter || 'all';
-    cards.forEach(function(c){
-      var title = (c.querySelector('.card-title')||{}).textContent||'';
-      var desc = (c.querySelector('.card-desc')||{}).textContent||'';
-      var cat = c.dataset.category||'';
-      var matchesSearch = !q || title.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
-      var matchesFilter = currentMode!=='image' || activeFilter==='all' || cat===activeFilter;
-      var visible = matchesSearch && matchesFilter;
-      c.style.display = visible ? '' : 'none';
-      if(visible) shown++;
-    });
-    var featuredWrap = $('#featuredWrap');
-    if(featuredWrap) featuredWrap.style.display = (q || currentMode==='pdf') ? 'none' : '';
-    var empty = $('#searchEmpty');
-    if(empty) empty.classList.toggle('show', shown===0);
-  });
-}
-
-/* ---- FEATURED CARD CLICKS ---- */
-function initFeaturedCards(){
-  $all('.featured-card').forEach(function(card){
-    card.addEventListener('click', function(){
-      var key = card.dataset.key;
-      if(key) openTool(key);
-    });
-  });
-}
-
 /* ---- QR CODE TOOL ---- */
 /* Loads the qrcodegen library on demand and caches the promise, so the tool
    never races against a still-loading <script> tag. Falls back gracefully
@@ -2846,9 +2764,9 @@ function extractColors(img, count){
 
 /* ---- INIT ALL NEW TOOLS ---- */
 document.addEventListener('DOMContentLoaded',function(){
-  buildGrid(); initTabs(); fillCustomHeaders();
-  initSearch();
-  initFeaturedCards();
+  fillCustomHeaders();
+
+
   // QR preview starts when its tool is opened.
   initPaletteTool();
 });

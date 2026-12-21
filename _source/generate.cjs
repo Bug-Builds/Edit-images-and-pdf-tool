@@ -5,6 +5,7 @@ const root='https://bug-builds.github.io/Edit-images-and-pdf-tool/';
 const js=read('assets/tools.js');
 const meta=vm.runInNewContext(js.slice(js.indexOf('var CARD_META'),js.indexOf('var currentMode'))+';CARD_META');
 const help={
+ batch:'Add your photos, select a preset, and set the longest side, format and filename prefix. Smaller images keep their original dimensions. Save settings for next time or run the batch and download the results.',
  awb:'Paste one tracking number per line. Review the repeated line numbers and correct invalid rows before saving a deduplicated text file.',
  compress:'Add your photos and choose your compression settings. Compare the result sizes before saving the batch.',
  resize:'Choose a target width or percentage. Keep the aspect ratio locked to avoid stretching your products.',
@@ -61,13 +62,13 @@ for(const [key,{title,slug,desc,tip}] of Object.entries(routes)){
 <meta property="og:description" content="${d}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#6045ca">`;
- const catalog='<details class="catalog"><summary>All 30 tools</summary><div>'+keys.map(k=>'<a data-route="'+k+'" href="@ROOT@'+routes[k].slug+'/">'+meta[k].title+'</a>').join('')+'</div></details>';
+<meta name="theme-color" content="#134941">`;
+ const catalog='<details class="catalog"><summary>All 31 tools</summary><div>'+keys.map(k=>'<a data-route="'+k+'" href="@ROOT@'+routes[k].slug+'/">'+meta[k].title+'</a>').join('')+'</div></details>';
  let html=shell.replace('<!-- META -->',tags).replace('<!-- CATALOG -->',catalog).replaceAll('@ROOT@',dir?'../':'./');
  if(dir)html=html.replace('<div id="hub-view">','<section class="ps-guide" id="route-intro"><h1>'+meta[key].title+'</h1><p>'+escape(tip)+'</p><a href="../">All tools</a></section><div id="hub-view" style="display:none">');
  write(dir+'index.html',html);
  addresses.push(url);
 }
-if(new Set(addresses).size!==31)throw Error('Bad routes');
+if(new Set(addresses).size!==32)throw Error('Bad routes');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+addresses.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'sitemap.xml\n');

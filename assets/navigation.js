@@ -35,12 +35,12 @@ function prepareView(key){
   }
   shell.inert=true;
   message.textContent='Loading editing tools…';
-  Promise.all(needed.map(dependency)).then(()=>{
+  return Promise.all(needed.map(dependency)).then(()=>{
     view.dataset.ready='1';shell.inert=false;message.remove();
   }).catch(()=>{
     message.textContent='The editor needs a connection to load its libraries. ';
     const retry=document.createElement('button');retry.textContent='Retry';
-    retry.onclick=()=>prepareView(key);message.append(retry);
+    retry.onclick=()=>view.libraries=prepareView(key);message.append(retry);
   });
 }
 document.addEventListener('DOMContentLoaded',()=>{
@@ -62,7 +62,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   window.openTool=function(key){
     if(!Object.prototype.hasOwnProperty.call(CARD_META,key))return;
-    show(key);prepareView(key);navigate(key);
+    show(key);
+    const view=document.getElementById('view-'+key);
+    view.libraries=prepareView(key);
+    recordTool(key);navigate(key);
   };
   window.backToHub=function(){hide();navigate('')};
   function restore(){
@@ -76,12 +79,5 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
     e.preventDefault();openTool(link.dataset.route);
   });
-  $('#ps-sellers').onclick=()=>{backToHub();$('#seller').scrollIntoView({block:'start'})};
-  $('#ps-search').onsubmit=e=>{
-    e.preventDefault();
-    const query=$('#ps-query').value.trim();
-    $('#navSearch').click();
-    const field=$('#commandInput');field.value=query;field.dispatchEvent(new Event('input'));
-  };
   restore();
 });

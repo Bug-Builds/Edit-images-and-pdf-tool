@@ -1,6 +1,8 @@
 # Proofsheet
 
 A browser-based toolbox for image editing, PDFs and order preparation. Published from main using GitHub Pages at https://bug-builds.github.io/Edit-images-and-pdf-tool/.
+ 
+The coastal homepage supports paste, file drops, saved tools and recent tools. See `assets/studio.js` for file routing, `assets/batch.js` for reusable image settings, `assets/motion.js` for result handoffs and animation controls, and `assets/coast.css` for the visual theme.
 
 ## Development
 

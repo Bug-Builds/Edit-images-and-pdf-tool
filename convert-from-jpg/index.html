@@ -10,13 +10,13 @@
 <meta property="og:description" content="Turn JPG images into PNG or WEBP in bulk — handy when you need transparency back. Free browser tool. No sign-up required.">
 <meta property="og:url" content="https://bug-builds.github.io/Edit-images-and-pdf-tool/convert-from-jpg/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#6045ca">
+<meta name="theme-color" content="#134941">
 <link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="../assets/effects.css">
-<link rel="stylesheet" href="../assets/home.css">
+
+
 <link rel="stylesheet" href="../assets/editor.css">
 <link rel="stylesheet" href="../assets/studio.css">
-<link rel="stylesheet" href="../assets/light.css">
+<link rel="stylesheet" href="../assets/coast.css">
 </head>
 <body>
 <div class="boot-line" aria-hidden="true"></div>
@@ -56,119 +56,69 @@
 </defs>
 </svg>
 
-<nav class="topbar" id="mainNav" aria-label="Main navigation">
-  <a href="#home" class="brand" id="brandHome" aria-label="Proofsheet home">
-    <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
-    <span class="brand-name">proofsheet<span class="brand-period">.</span></span>
-    <span class="brand-badge">THE CREATIVE TOOLKIT</span>
-  </a>
-  <div class="nav-right">
-    <button class="nav-link" type="button" data-select-mode="image">Images</button>
-    <button class="nav-link" type="button" data-select-mode="pdf">PDFs</button>
-    <button class="nav-link" type="button" id="ps-sellers">Seller tools</button>
-    <button class="nav-search" id="navSearch" type="button" aria-label="Quick search tools"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Quick search</span><kbd>⌘ K</kbd></button>
-    <button class="nav-cta" type="button" data-go-library>Explore tools <span aria-hidden="true">↗</span></button>
-  </div>
-</nav>
-
-<section class="ps-guide" id="route-intro"><h1>Convert from JPG</h1><p>Choose PNG for lossless re-encoding or WebP for lighter web images. Conversion cannot restore lost details.</p><a href="../">All tools</a></section><div id="hub-view" style="display:none">
-  <div class="studio-wrap">
-    <header class="hero" id="home">
-      <div class="hero-copy">
-        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> 30 TOOLS  /  ONE WORKSPACE <span class="eyebrow-spark">✳</span></div>
-        <h1>Your files.<br><em>In full color.</em></h1>
-        <p class="sub">Resize photos, merge PDFs and prepare shipping labels. Your files stay on your device.</p>
-        <form id="ps-search" class="hero-search" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-          <input id="ps-query" type="search" placeholder="Find a tool, e.g. resize" aria-label="Search all tools" autocomplete="off">
-          <button>Search</button>
-        </form>
-        <div class="hero-links"><a href="../compress-image/" data-route="compress">Compress images</a><a href="../merge-pdf/" data-route="mergePdf">Merge PDFs</a><a href="#seller">Seller tools ↓</a></div>
-        <div class="hero-trust"><span><b>30</b> free tools</span><i></i><span><b>100%</b> browser-based</span><i></i><span>No sign-up</span></div>
-      </div>
-      <div class="lens">
- <div class="window-light">
-  <div class="demo-label"><b><i></i> Background remover</b><button id="motion-toggle" type="button">Pause motion</button></div>
-  <div class="compare-light">
-   <div class="scene"></div>
-   <div class="product"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 500 400" id="headset" role="img" aria-label="Violet over-ear headphones">
-<defs>
-<linearGradient id="band" x2="1" y2=".25"><stop stop-color="#3f308c"/><stop offset=".12" stop-color="#9685f8"/><stop offset=".28" stop-color="#ebeaff"/><stop offset=".54" stop-color="#bdaeff"/><stop offset=".87" stop-color="#806be8"/><stop offset="1" stop-color="#443585"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#483e73"/><stop offset=".34" stop-color="#fcfdff"/><stop offset=".67" stop-color="#a1a5cb"/><stop offset="1" stop-color="#433e75"/></linearGradient>
-<linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#faf9ff"/><stop offset=".24" stop-color="#b5aafa"/><stop offset=".54" stop-color="#907de7"/><stop offset=".9" stop-color="#5743ac"/><stop offset="1" stop-color="#bdb5ff"/></linearGradient>
-<radialGradient id="cushion" cx=".73" cy=".42" r=".67"><stop stop-color="#282044"/><stop offset=".53" stop-color="#4b3d81"/><stop offset=".69" stop-color="#7561bc"/><stop offset=".86" stop-color="#4c398f"/><stop offset="1" stop-color="#261f53"/></radialGradient>
-<radialGradient id="cup" cx=".3" cy=".1" r=".95"><stop stop-color="#dfdcff"/><stop offset=".55" stop-color="#b5a4ff"/><stop offset=".9" stop-color="#9582f8"/><stop offset="1" stop-color="#7460d1"/></radialGradient>
-<g id="ear">
-<rect x="-10" y="-106" width="20" height="79" rx="9" fill="url(#metal)"/>
-<rect x="-16" y="-83" width="32" height="47" rx="12" fill="url(#rim)"/>
-<rect x="-11" y="-78" width="22" height="36" rx="9" fill="#574a95"/>
-<rect x="-8" y="-76" width="16" height="31" rx="8" fill="url(#metal)"/>
-<ellipse cx="35" cy="14" rx="48" ry="78" fill="url(#cushion)"/>
-<ellipse cx="47" cy="14" rx="25" ry="55" fill="#211b41"/>
-<ellipse cx="42" cy="14" rx="21" ry="49" fill="#382e68"/>
-<ellipse cx="50" cy="12" rx="30" ry="63" fill="none" stroke="#beb2ff" stroke-width=".7" opacity=".45"/>
-<rect x="-37" y="-60" width="79" height="144" rx="39" fill="url(#rim)" stroke="#7d68d4"/>
-<ellipse cx="-9" cy="12" rx="42" ry="70" fill="url(#rim)" stroke="#e1dfff" stroke-width="1.6"/>
-<ellipse cx="-12" cy="12" rx="36" ry="61" fill="url(#cup)" stroke="#6c5eb9"/>
-<path d="M-40 35Q-55-37-7-46" fill="none" stroke="#f4edff" stroke-width="2" opacity=".65"/>
-<path d="M-24 5l15-7v20l-15 7zM-17 9l15-7v20l-15 7z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
-</g></defs>
-<g transform="rotate(-16 250 200)">
-<path d="M111 204C60-12 425-21 391 202" stroke="#463987" fill="none" stroke-width="38" stroke-linecap="round"/>
-<path d="M108 194C65-24 428-28 393 190" stroke="url(#band)" fill="none" stroke-width="31" stroke-linecap="round"/>
-<path d="M94 191C52-37 443-42 407 189" stroke="#e3dfff" opacity=".7" fill="none" stroke-width="2"/>
-<path d="M143 117C190 34 305 32 357 106" stroke="#443776" stroke-width="11" stroke-linecap="round" fill="none"/>
-<use href="#ear" transform="translate(140 264) rotate(-23)"/>
-<use href="#ear" transform="translate(364 263) rotate(22) scale(-1 1)"/>
-</g></svg>
-</div>
-   <div class="light-divider"><span>↔</span></div>
-   <span class="from">Original</span><span class="to">Transparent</span>
-   <input type="range" min="2" max="98" value="46" id="split-demo" aria-label="Compare original and transparent backgrounds">
-  </div>
-  <div class="demo-label"><span>Drag to compare</span><button class="demo-launch" data-open-tool="removebg">Try this tool ↗</button></div>
+<header class="mast" id="mainNav">
+ <div class="bound bar">
+  <a class="word" id="brandHome" href="../" aria-label="Proofsheet home"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><path fill="#e75734" d="M1 14 39 2 19 38l-4-15z"/><path fill="#782e2a" d="m15 23 24-21-20 25v11z"/><path fill="#ffb47c" d="M1 14 39 2 14 20Z"/></svg>Proofsheet</a>
+  <nav aria-label="Primary"><button data-group="all">All tools</button><button data-group="images">Images</button><button data-group="pdf">PDFs</button><button data-group="seller">Sellers</button></nav>
+  <div class="mast-end"><button id="navSearch" aria-label="Search tools" title="Search tools (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><button id="batch-link" data-open-tool="batch">Batch studio <span>↗</span></button></div>
  </div>
-</div>
 </header>
-
-    <section id="seller" aria-label="Seller tools">
-      <header><small>SELLER TOOLS</small><h2>Check orders<br>before you pack.</h2></header>
-      <a data-route="nykaaPdf" href="../nykaa-label-cleaner/"><b>Nykaa Label Cleaner <span>↗</span></b><p>Review invoice pages and group multi-quantity orders before printing.</p></a>
-      <a data-route="awb" href="../duplicate-awb-checker/"><b>Duplicate AWB Checker <span>↗</span></b><p>Find repeated tracking numbers and save a clean list for dispatch.</p></a>
-    </section>
-    <section class="studio-shortcuts" aria-label="Popular creative categories">
-      <div class="section-intro"><div><span class="section-eyebrow">QUICK START</span><h2>What are we making today?</h2></div><p>Start wherever inspiration strikes.</p></div>
-      <div class="shortcut-grid">
-        <button type="button" class="shortcut-card shortcut-ai" data-open-tool="removebg"><span class="shortcut-top"><span class="shortcut-label">01 / AI TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus ai-illus"><span class="illus-spark">✦</span><span class="illus-star">✳</span></span><span class="shortcut-title">AI Playground</span><span class="shortcut-desc">Make pixels magical</span></button>
-        <button type="button" class="shortcut-card shortcut-image" data-select-mode="image"><span class="shortcut-top"><span class="shortcut-label">02 / IMAGE TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus image-illus"><span class="image-sky"></span><span class="image-sun"></span><span class="image-mountain"></span></span><span class="shortcut-title">Photo Lab</span><span class="shortcut-desc">Every photo, perfected</span></button>
-        <button type="button" class="shortcut-card shortcut-pdf" data-select-mode="pdf"><span class="shortcut-top"><span class="shortcut-label">03 / PDF TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus pdf-illus"><span class="pdf-paper p1"></span><span class="pdf-paper p2"></span><span class="pdf-paper p3"><em>PDF</em></span></span><span class="shortcut-title">PDF Workshop</span><span class="shortcut-desc">Documents made simple</span></button>
-        <button type="button" class="shortcut-card shortcut-fun" data-open-tool="palette"><span class="shortcut-top"><span class="shortcut-label">04 / DESIGN TOOLS</span><span class="shortcut-arrow">↗</span></span><span class="shortcut-illus fun-illus"><i></i><i></i><i></i></span><span class="shortcut-title">Design Corner</span><span class="shortcut-desc">Play with colour & more</span></button>
-      </div>
-    </section>
-
-    <section class="featured-wrap" id="featuredWrap" aria-label="Featured AI tools">
-      <div class="section-intro featured-intro"><div><span class="section-eyebrow">AI IMAGE TOOLS</span><h2>Edit with AI <span class="title-spark">✦</span></h2></div><p>Powerful AI, running on your device.</p></div>
-      <div class="featured-grid">
-        <button type="button" class="featured-card" data-key="removebg"><span class="featured-card-copy"><span class="featured-badge">✦ AI POWERED</span><span class="card-title">Remove Background</span><span class="card-desc">Clean cutouts without a complicated editor.</span><span class="featured-power">Explore tool <span aria-hidden="true">↗</span></span></span><span class="feature-visual feature-rbg"><span class="feature-rbg-grid"></span><span class="feature-orb"></span><span class="feature-cut">✿</span></span></button>
-        <button type="button" class="featured-card" data-key="upscale"><span class="featured-card-copy"><span class="featured-badge">✦ AI POWERED</span><span class="card-title">Upscale Image</span><span class="card-desc">Give your favourite details a little more room.</span><span class="featured-power">Explore tool <span aria-hidden="true">↗</span></span></span><span class="feature-visual feature-ups"><span class="zoom-a">2×</span><span class="zoom-b">4×</span><span class="zoom-spark">✧</span></span></button>
-      </div>
-    </section>
-
-    <section class="library-section" id="library-section">
-      <div class="library-head"><div><span class="section-eyebrow">THE FULL TOOLBOX</span><h2>Find your next favourite tool.</h2><p>Choose a category or search by task.</p></div><div class="library-stat"><span class="library-stat-number">30</span><span>TOOLS TO EXPLORE</span></div></div>
-      <div class="recent-panel" id="recentPanel" hidden><span class="recent-kicker">YOUR RECENT PICKS</span><div id="recentTools" class="recent-tools"></div></div>
-      <div class="library-controls">
-        <div class="mode-switch" aria-label="Choose tool type"><button class="mode-btn active" data-mode="image">✳ <span>Image tools</span></button><button class="mode-btn" data-mode="pdf">▤ <span>PDF tools</span></button><button type="button" class="mode-btn" data-mode="seller"><span>Sellers</span></button></div>
-        <div class="library-actions"><button class="fave-filter" id="favoriteOnly" type="button" aria-pressed="false" title="Show saved tools"><span>☆</span> Saved</button>
-          <div class="search-wrap"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="toolSearch" placeholder="Search your tools..." autocomplete="off" aria-label="Search all tools"/><kbd>⌘ K</kbd></label></div>
-        </div>
-      </div>
-      <nav class="tabs" id="filterTabs" aria-label="Filter image tools"><button class="tab active" data-filter="all">All tools</button><button class="tab" data-filter="optimize">Optimize</button><button class="tab" data-filter="create">Create</button><button class="tab" data-filter="edit">Edit</button><button class="tab" data-filter="convert">Convert</button><button class="tab" data-filter="security">Security</button></nav>
-      <div class="library-grid-head"><span id="gridStatus">Explore tools</span><span class="library-grid-help">Tap any card to get started <span aria-hidden="true">↘</span></span></div>
-      <main id="tools"><section class="grid" id="toolGrid"></section><div class="search-empty" id="searchEmpty"><span>☁</span><strong>No tools found</strong><p>Try another search or filter.</p></div></main>
-    </section>
-  </div>
-  <details class="catalog"><summary>All 30 tools</summary><div><a data-route="awb" href="../duplicate-awb-checker/">Duplicate AWB Checker</a><a data-route="compress" href="../compress-image/">Compress Image</a><a data-route="resize" href="../resize-image/">Resize Image</a><a data-route="crop" href="../crop-image/">Crop Image</a><a data-route="convertToJpg" href="../convert-to-jpg/">Convert to JPG</a><a data-route="convertFromJpg" href="../convert-from-jpg/">Convert from JPG</a><a data-route="rotate" href="../rotate-image/">Rotate Image</a><a data-route="watermark" href="../watermark-image/">Watermark Image</a><a data-route="meme" href="../meme-generator/">Meme Generator</a><a data-route="photoeditor" href="../photo-editor/">Photo Editor</a><a data-route="blur" href="../blur-face/">Blur Face</a><a data-route="html2img" href="../html-to-image/">HTML to Image</a><a data-route="removebg" href="../remove-background/">Remove Background</a><a data-route="upscale" href="../upscale-image/">Upscale Image</a><a data-route="qrcode" href="../qr-code-generator/">QR Code Generator</a><a data-route="palette" href="../color-palette/">Color Palette</a><a data-route="mergePdf" href="../merge-pdf/">Merge PDFs</a><a data-route="imgToPdf" href="../images-to-pdf/">Images to PDF</a><a data-route="splitPdf" href="../split-pdf/">Split PDF</a><a data-route="rotatePdf" href="../rotate-pdf/">Rotate PDF</a><a data-route="pdfToJpg" href="../pdf-to-jpg/">PDF to JPG</a><a data-route="watermarkPdf" href="../watermark-pdf/">Watermark PDF</a><a data-route="cropPdf" href="../crop-pdf/">Crop PDF</a><a data-route="compressPdf" href="../compress-pdf/">Compress PDF</a><a data-route="organizePdf" href="../organize-pdf/">Organize PDF</a><a data-route="signPdf" href="../sign-pdf/">Sign PDF</a><a data-route="pageNumbersPdf" href="../pdf-page-numbers/">Page Numbers</a><a data-route="redactPdf" href="../redact-pdf/">Redact PDF</a><a data-route="nykaaPdf" href="../nykaa-label-cleaner/">Nykaa Label Cleaner</a><a data-route="editPdf" href="../edit-pdf/">Edit PDF</a></div></details>
+<section class="ps-guide" id="route-intro"><h1>Convert from JPG</h1><p>Choose PNG for lossless re-encoding or WebP for lighter web images. Conversion cannot restore lost details.</p><a href="../">All tools</a></section><div id="hub-view" style="display:none">
+ <main class="bound">
+  <section class="coast" id="dropHome" aria-label="Start with an image or PDF">
+   <div class="artwork">
+   <svg id="coastal" viewBox="0 0 900 540" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <defs>
+    <linearGradient id="skyline" x2="0" y2="1"><stop stop-color="#88d4ed"/><stop offset=".56" stop-color="#fceccd"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
+    <linearGradient id="tidal" x2=".4" y2="1"><stop stop-color="#82dfd8"/><stop offset=".48" stop-color="#2ab5bc"/><stop offset="1" stop-color="#116e8d"/></linearGradient>
+    <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#3c8780"/><stop offset="1" stop-color="#12465a"/></linearGradient>
+    <linearGradient id="sunrise" x2=".2" y2="1"><stop stop-color="#ffad58"/><stop offset="1" stop-color="#ffd987"/></linearGradient>
+    <pattern id="ripples" width="172" height="39" patternUnits="userSpaceOnUse"><path d="M7 3h45M77 15h57m-110 9h15m110 10h21" fill="none" stroke="#edfff7" opacity=".38" stroke-width="2" stroke-linecap="round"/></pattern>
+    <g id="cypress"><path fill="#113e49" d="M0 0Q-18-31 0-101Q17-50 0 0"/><path stroke="#123e44" stroke-width="4" d="M0 5v-55"/></g>
+   </defs>
+   <rect width="900" height="540" fill="url(#skyline)"/>
+   <g class="sunshine"><circle cx="657" cy="198" r="104" fill="#fff7d6" opacity=".24"/><circle cx="657" cy="198" r="85" fill="#fff8d4" opacity=".4"/><circle cx="657" cy="198" r="67" fill="url(#sunrise)"/></g>
+   <g class="haze" fill="#fff8ea" opacity=".93"><path d="M111 155q32-21 68-16 19-35 69-23 33-53 103-17 19 12 24 30 49-2 79 26z"/><path d="M688 86q28-16 56-14 33-44 79-10 35-1 52 24z"/><path d="M449 203q23-18 54-15 39-26 76 0 26-4 58 15Z"/></g>
+   <path fill="#9ec8bf" d="M0 291 198 201l65 13 134-47 110 95 41-16 91 40 149-103 112-5v163H0"/>
+   <path fill="#629fa2" d="m0 285 135-82 182 18 40 42 81-10 97 53 110-9 120-50 100-96 35 17v157H0"/>
+   <path fill="url(#tidal)" d="M0 302h900v238H0z"/>
+   <path fill="url(#ripples)" d="M0 302h900v238H0z"/>
+   <path class="glint" fill="#fff3c0" d="M555 302h175l-44 4h-99zm31 12h124l-79 5zm32 14h69l-34 5zm-20 18h104l-61 4zm27 13h31l-9 4zm-37 18h62l-24 4z"/>
+   <path d="M0 200q142-67 252 43l92 36 58 29 62 24H0" fill="#408481"/>
+   <path d="M0 234q137-57 260 46l142 54-46 17H0" fill="#285c60"/>
+   <g class="boat"><path d="M458 375h62l-10 10h-39z" fill="#153f4d"/><path d="M486 368v-60l-27 60z" fill="#fff9dd"/><path fill="#f65e36" d="M491 311v58h26z"/><path stroke="#fff8e4" stroke-width="2" d="M438 390h76"/></g>
+   <path d="M900 256 796 287l-52 33-4 29-34 9-18 45-71 13-32 39-86 22-40 63h441" fill="url(#cliff)"/>
+   <path fill="#133d4b" d="m900 305-89 33-20 40-46 6-21 38-57 30-27 41-70 47h330"/>
+   <path d="m900 416-104 17-74 31-97 76h275" fill="#de8453"/>
+   <path d="m900 459-85-9-72 40-58 50h215" fill="#ffbd70"/>
+   <path d="m900 502-86-15-50 28-14 25h150" fill="#ffe0a1"/>
+   <path d="M702 311q90-77 198-68v64l-106 24-70-6z" fill="#659260"/>
+   <path d="M715 304q98-59 185-44v21l-113 32z" fill="#c6c97c"/>
+   <use href="#cypress" transform="translate(854 263) scale(.93)"/><use href="#cypress" transform="translate(878 263) scale(1.28)"/>
+   <g transform="translate(771 144)"><path fill="#fff6d9" d="M-11 38h29l10 114h-52z"/><path fill="#d4d6c2" d="M7 38h11l10 114H9z"/><path fill="#ec5a38" d="M-14 61h34l3 31h-41z"/><path fill="#a5352a" d="M8 61h12l3 31H8z"/><path fill="#113d4b" d="M-21 35h47v7h-47zM-11 10h27v25h-27zM1 104h6v14H1zM-4 152v-19q6-10 12 0v19z"/><path fill="#ffdd8e" d="M-8 14h9v17h-9zm13 0h8v17H5z"/><path fill="#d44830" d="M-17 11 2-3l19 14z"/><path stroke="#173c46" stroke-width="2" d="M2 0v-12"/></g>
+   <path fill="#fff8e1" d="M793 277h43v23h-43z"/><path fill="#d65034" d="m787 277 13-15h30l12 15z"/><path fill="#344852" d="M803 286h7v14h-7zm15 0h8v8h-8z"/>
+   <path d="M183 322C302 423 492 307 385 263c-76-32-68 75 26 36 90-37 58-122 145-165" fill="none" stroke="#234e65" stroke-width="2" stroke-dasharray="6 8" class="trail"/>
+   <g class="plane"><path fill="#fffef5" d="m485 104 176-60-99 125-16-44Z"/><path fill="#c6d7e1" d="m546 125 115-81-99 125Z"/><path fill="#355276" d="M546 125l115-81-93 68-6 57z"/><path fill="#fff9e7" d="m568 112 93-68-52 99z"/><path d="m485 104 61 21L661 44z" fill="#fffefa"/></g>
+   <g fill="none" stroke="#204656" stroke-width="2.4" stroke-linecap="round"><path d="M703 119q9 0 13 7 5-10 15-11m-5-14q6-1 10 4 5-8 11-8M529 223q8 1 11 7 4-7 13-8"/></g>
+   </svg></div>
+   <div class="welcome">
+    <div class="overline"><i></i> Local processing · No sign-up</div>
+    <h1>Less file work.<br><em>More freedom.</em></h1>
+    <p>Drop in photos or PDFs. We’ll show you what you can do with them, from quick edits to whole batches.</p>
+    <div class="launch"><button id="chooseHome"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Choose files</button><button class="browse" data-group="all">Browse tools ↓</button></div>
+    <input type="file" accept="image/*,application/pdf" hidden multiple id="sourceFiles">
+    <small>Drag &amp; drop or paste an image anywhere here</small>
+   </div>
+   <div class="weather"><button id="sun" aria-pressed="false">☼ Sunset</button><button id="motion-toggle" aria-label="Pause animation">Ⅱ</button></div>
+  </section>
+  <section id="handoff" hidden aria-label="Choose an action"><div><strong id="fileSummary"></strong><button id="unpick">Clear files ×</button></div><div id="suggest"></div><span id="handoffStatus" role="status"></span></section>
+  <section id="library-section">
+   <div class="browse-head"><h2>Tool library</h2><label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="toolSearch" placeholder="Find a tool or task…" aria-label="Find a tool or task"><kbd>/</kbd></label></div>
+   <div id="filters"><button data-mode="all">All tools</button><button data-mode="images">Images</button><button data-mode="pdf">PDFs</button><button data-mode="seller">Sellers</button><button data-mode="saved">☆ Saved</button><button data-mode="recent">Recent</button></div>
+   <div id="toolGrid"></div><div id="searchEmpty" hidden><p></p><button data-group="all">See all tools</button></div>
+  </section>
+ </main>
+  <details class="catalog"><summary>All 31 tools</summary><div><a data-route="batch" href="../batch-studio/">Batch Studio</a><a data-route="awb" href="../duplicate-awb-checker/">Duplicate AWB Checker</a><a data-route="compress" href="../compress-image/">Compress Image</a><a data-route="resize" href="../resize-image/">Resize Image</a><a data-route="crop" href="../crop-image/">Crop Image</a><a data-route="convertToJpg" href="../convert-to-jpg/">Convert to JPG</a><a data-route="convertFromJpg" href="../convert-from-jpg/">Convert from JPG</a><a data-route="rotate" href="../rotate-image/">Rotate Image</a><a data-route="watermark" href="../watermark-image/">Watermark Image</a><a data-route="meme" href="../meme-generator/">Meme Generator</a><a data-route="photoeditor" href="../photo-editor/">Photo Editor</a><a data-route="blur" href="../blur-face/">Blur Face</a><a data-route="html2img" href="../html-to-image/">HTML to Image</a><a data-route="removebg" href="../remove-background/">Remove Background</a><a data-route="upscale" href="../upscale-image/">Upscale Image</a><a data-route="qrcode" href="../qr-code-generator/">QR Code Generator</a><a data-route="palette" href="../color-palette/">Color Palette</a><a data-route="mergePdf" href="../merge-pdf/">Merge PDFs</a><a data-route="imgToPdf" href="../images-to-pdf/">Images to PDF</a><a data-route="splitPdf" href="../split-pdf/">Split PDF</a><a data-route="rotatePdf" href="../rotate-pdf/">Rotate PDF</a><a data-route="pdfToJpg" href="../pdf-to-jpg/">PDF to JPG</a><a data-route="watermarkPdf" href="../watermark-pdf/">Watermark PDF</a><a data-route="cropPdf" href="../crop-pdf/">Crop PDF</a><a data-route="compressPdf" href="../compress-pdf/">Compress PDF</a><a data-route="organizePdf" href="../organize-pdf/">Organize PDF</a><a data-route="signPdf" href="../sign-pdf/">Sign PDF</a><a data-route="pageNumbersPdf" href="../pdf-page-numbers/">Page Numbers</a><a data-route="redactPdf" href="../redact-pdf/">Redact PDF</a><a data-route="nykaaPdf" href="../nykaa-label-cleaner/">Nykaa Label Cleaner</a><a data-route="editPdf" href="../edit-pdf/">Edit PDF</a></div></details>
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -195,7 +145,7 @@
 </div>
 
 <!-- ===== TOOL VIEWS ===== -->
-<div id="toolViews">
+<div id="toolViews"><div class="tool-view" id="view-batch"></div>
 
   <div class="tool-view" id="view-compress"></div>
   <div class="tool-view" id="view-resize"></div>
@@ -892,23 +842,13 @@
 <section class="ps-guide" id="ps-guide" hidden></section>
 </div><!-- end #toolViews -->
 
-<div class="toast" id="toast"></div>
-
-
-
-<!-- Creative Studio interactions: quick search, saved tools, recent activity, and preview. -->
-<div class="command-overlay" id="commandOverlay" aria-hidden="true">
- <div class="command-dialog" role="dialog" aria-modal="true" aria-label="Quick launch a tool">
-  <div class="command-input-wrap"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="commandInput" type="search" placeholder="What would you like to create?" aria-label="Search tools" autocomplete="off"><kbd>ESC</kbd></div>
-  <div class="command-results" id="commandResults"></div>
-  <div class="command-footer"><span>↑↓ Navigate &nbsp; ↵ Open tool</span><span>All 30 tools, one shortcut away ✦</span></div>
- </div>
-</div>
+<div role="status" class="toast" id="toast"></div>
 
 
 
 <script src="../assets/routes.js"></script>
 <script src="../assets/tools.js"></script>
+<script src="../assets/batch.js"></script>
 <script src="../assets/studio.js"></script>
 <script src="../assets/editor.js"></script>
 <script src="../assets/seller.js"></script>
