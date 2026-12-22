@@ -10,16 +10,19 @@ function tidy(c){return c===c.toUpperCase()?c.toLowerCase().replace(/(^|\s)\S/g,
 async function parsePdf(file){
  const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:await file.arrayBuffer()}).promise;
  try {
- const m={file:file.name,no:"",prov:"",ch:"",rows:[]};
+ const out=[];let m=null;
  for(let p=1;p<=pdf.numPages;p++){
   const page=await pdf.getPage(p),vp=page.getViewport({scale:1}),W=vp.width;
   const tc=await page.getTextContent();
-  const it=tc.items.filter(i=>i.str?.trim()).map(i=>({s:i.str.trim(),x:i.transform[4],y:vp.height-i.transform[5]}));
-  if(p===1){
-   const head=it.filter(i=>i.y<vp.height*.12).map(i=>i.s).join(" ");
-   m.no=(head.match(/Manifest No:\s*(\S+)/)||[])[1]||file.name;
-   m.prov=((head.match(/Shipping Provider Name:\s*(.+?)\s*(?:Channel Name:|$)/)||[])[1]||"").replace(/\s*\(CHANNEL\)/,"");
-   m.ch=(head.match(/Channel Name:\s*(\S+)/)||[])[1]||"";
+  const it=tc.items.filter(i=>i.str?.trim()).map(i=>{const t=pdfjsLib.Util.transform(vp.transform,i.transform);return {s:i.str.trim(),x:t[4],y:t[5]};});
+  const hi0=it.findIndex(i=>/^Airwaybill\b/i.test(i.s));
+  const head=(hi0>=0?it.slice(0,hi0):it.filter(i=>i.y<vp.height*.12)).map(i=>i.s).join(" ");
+  if(/Manifest No:/.test(head)||!m){
+   m={file:file.name,rows:[],
+    no:(head.match(/Manifest No:\s*(\S+)/)||[])[1]||file.name,
+    prov:((head.match(/Shipping Provider Name:\s*(.+?)\s*(?:Channel Name:|$)/)||[])[1]||"").replace(/\s*\(CHANNEL\)/,""),
+    ch:(head.match(/Channel Name:\s*(\S+)/)||[])[1]||""};
+   out.push(m);
   }
   const first=it.filter(i=>i.x<EDGES[1]*W).sort((a,b)=>a.y-b.y);
   const cl=[];
@@ -35,7 +38,7 @@ async function parsePdf(file){
    m.rows.push({awb:c.awb,ref:txt(1,""),name:txt(2," "),city:tidy(txt(3," ")),pin:txt(4,""),wt:txt(6,""),dec:num(txt(7,"")),col:num(txt(8,"")),mode:txt(9," ")||(num(txt(8,""))>0?"COD":"NON COD")});
   });
  }
- return m;
+ return out;
  } finally { await pdf.destroy(); }
 }
 const f2=n=>n.toFixed(2);
@@ -45,23 +48,35 @@ function render(){
  out.innerHTML="";
  out.hidden=!manifests.length;
  out.style.display=manifests.length?"block":"none";
- manifests.forEach(m=>{
-  const cols=[["#",3],["Airwaybill",13],["Reference No.",14],["Attention",11],["City",8],["Pincode",7]];
-  if(wt)cols.push(["Wt (gm)",6]);
-  if(dc)cols.push(["Declared",8]);
-  cols.push(["Collectable",9],["Mode",7]);
-  if(bc)cols.push(["Barcode",18]);
-  const tot=cols.reduce((a,c)=>a+c[1],0);
-  let h=`<div class="sheet"><h2>Manifest ${[m.no,m.prov,m.ch].filter(Boolean).map(esc).join(" · ")}</h2><div class="wrap"><table><colgroup>${cols.map(c=>`<col style="width:${(c[1]/tot*100).toFixed(2)}%">`).join("")}</colgroup><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>`;
-  let dec=0,col=0,cod=0;
-  m.rows.forEach((r,i)=>{
-   dec+=r.dec;col+=r.col;if(r.col>0)cod++;
-   h+=`<tr><td>${i+1}</td><td>${esc(r.awb)}</td><td>${esc(r.ref)}</td><td>${esc(r.name)}</td><td>${esc(r.city)}</td><td>${esc(r.pin)}</td>${wt?`<td class="n">${esc(r.wt)}</td>`:""}${dc?`<td class="n">${f2(r.dec)}</td>`:""}<td class="n">${f2(r.col)}</td><td>${esc(r.mode)}</td>${bc?`<td class="bc"><svg data-awb="${esc(r.awb)}"></svg></td>`:""}</tr>`;
-  });
-  const lead=6+(wt?1:0);
-  h+=`</tbody><tfoot><tr><td colspan="${lead}">Total: ${m.rows.length} shipments</td>${dc?`<td class="n">${f2(dec)}</td>`:""}<td class="n">${f2(col)}</td><td>${cod} COD</td>${bc?"<td></td>":""}</tr></tfoot></table></div></div>`;
-  out.insertAdjacentHTML("beforeend",h);
- });
+ // Courier names may include an NF prefix and a service level.
+ const groups=new Map();
+ for(const m of manifests){
+  const key=m.prov.toLowerCase().split(/\s+/).find(word=>word&&word!=="nf")||"other";
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(m);
+ }
+ for(const group of groups.values()){
+  const box=document.createElement("div");
+  box.className="grp";
+  out.append(box);
+  for(const m of group){
+   const cols=[["#",3],["Airwaybill",13],["Reference No.",14],["Attention",11],["City",8],["Pincode",7]];
+   if(wt)cols.push(["Wt (gm)",6]);
+   if(dc)cols.push(["Declared",8]);
+   cols.push(["Collectable",9],["Mode",7]);
+   if(bc)cols.push(["Barcode",18]);
+   const tot=cols.reduce((a,c)=>a+c[1],0);
+   let h=`<div class="sheet"><h2>Manifest ${[m.no,m.prov,m.ch].filter(Boolean).map(esc).join(" · ")}</h2><div class="wrap"><table><colgroup>${cols.map(c=>`<col style="width:${(c[1]/tot*100).toFixed(2)}%">`).join("")}</colgroup><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>`;
+   let dec=0,col=0,cod=0;
+   m.rows.forEach((r,i)=>{
+    dec+=r.dec;col+=r.col;if(r.col>0)cod++;
+    h+=`<tr><td>${i+1}</td><td>${esc(r.awb)}</td><td>${esc(r.ref)}</td><td>${esc(r.name)}</td><td>${esc(r.city)}</td><td>${esc(r.pin)}</td>${wt?`<td class="n">${esc(r.wt)}</td>`:""}${dc?`<td class="n">${f2(r.dec)}</td>`:""}<td class="n">${f2(r.col)}</td><td>${esc(r.mode)}</td>${bc?`<td class="bc"><svg data-awb="${esc(r.awb)}"></svg></td>`:""}</tr>`;
+   });
+   const lead=6+(wt?1:0);
+   h+=`</tbody><tfoot><tr><td colspan="${lead}">Total: ${m.rows.length} shipments</td>${dc?`<td class="n">${f2(dec)}</td>`:""}<td class="n">${f2(col)}</td><td>${cod} COD</td>${bc?"<td></td>":""}</tr></tfoot></table></div></div>`;
+   box.insertAdjacentHTML("beforeend",h);
+   }
+ }
  out.querySelectorAll("svg[data-awb]").forEach(s=>{
   try{
    JsBarcode(s,s.dataset.awb,{format:"CODE128",height:30,width:1,displayValue:false,margin:0,marginLeft:10,marginRight:10});
@@ -83,8 +98,8 @@ async function handle(files){
  for(const file of files){
   status.textContent='Reading '+file.name+'…';
   try{
-   const m=await parsePdf(file);
-   if(m.rows.length)manifests.push(m);
+   const found=(await parsePdf(file)).filter(m=>m.rows.length);
+   if(found.length)manifests.push(...found);
    else errors.push('No shipment rows found in '+file.name+'.');
   }catch(e){errors.push('Could not read '+file.name+'.');}
  }
