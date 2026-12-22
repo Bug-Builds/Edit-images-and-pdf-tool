@@ -185,3 +185,63 @@ body.paused *,body.paused *:before,body.paused *:after{animation:none!important;
  #mc-paper td{height:8mm}
  #mc-paper .bc svg{height:6mm}
 }
+/* Postcard press */
+#dropHome{background:radial-gradient(ellipse at 85% 65%,#b2ded3,transparent 58%),linear-gradient(115deg,#fff2d9,#f9f5e6 40%,#c8e8ee);min-height:clamp(480px,40vw,580px)}
+#dropHome:before{content:"";position:absolute;inset:0;background:radial-gradient(#10413724 .9px,transparent 1px) 0 0/15px 15px;mask-image:linear-gradient(95deg,transparent 30%,black);z-index:-2}
+.dusk #dropHome{background:linear-gradient(115deg,#fff3e1,#ffdbb6 50%,#d3b6ec)}
+#dropHome .artwork{mask-image:none;inset:42% 5% auto auto;translate:0 -50%;width:43%;height:auto;aspect-ratio:1.53;perspective:1100px;z-index:0}
+.print,.artwork:before,.artwork:after{position:absolute;inset:0;border-radius:10px;box-shadow:0 20px 32px -14px #15373452,0 2px 6px #15373418;transform-origin:50% 90%}
+.artwork:before,.artwork:after{content:"";background:#f5ae69;border:6px solid #ffe1b6;transform:rotate(-9deg);animation:fan .95s .14s backwards}
+.artwork:after{background:repeating-linear-gradient(45deg,#164f52 0 5px,#20595c 5px 7px);border:6px solid #fff9ef;transform:rotate(9deg);animation:fan 1s .2s backwards}
+.print{background:#fffdf8;padding:2.1% 2.1% 0;z-index:1;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) rotate(-3deg);animation:pressIn .85s cubic-bezier(.2,.8,.22,1.1) backwards;transition:transform .45s ease-out}
+.negative{position:relative;height:89%;overflow:hidden;border-radius:4px;background:#143b3c}
+.inscription{height:11%;display:flex;align-items:center;justify-content:space-between;font:italic clamp(13px,1.4vw,22px) Georgia,serif}
+.inscription span+span{font:600 10px monospace;letter-spacing:2px}
+#coastal{transition:filter 1s,transform 1.1s cubic-bezier(.18,.78,.15,1);transform-origin:79% 43%}
+.mono-print #coastal{filter:grayscale(1) contrast(1.18)}
+.crop-print #coastal{transform:scale(1.65)}
+.guides{position:absolute;inset:0;border:2px solid white;opacity:0;transition:inset .75s,opacity .45s;box-shadow:0 0 0 300px #09232e66;background:linear-gradient(to right,#fff9 1px,transparent 1px) 0 0/33.333% 100%,linear-gradient(#fff9 1px,transparent 1px) 0 0/100% 33.333%}
+.crop-print .guides{inset:7% 18%;opacity:1}
+.weather{bottom:5%;right:26.5%;transform:translateX(50%);background:#fffdf8;border-radius:40px;padding:5px;gap:1px;box-shadow:0 6px 24px #13393920;white-space:nowrap}
+.weather button{background:transparent;box-shadow:none;padding:9px 13px}
+.weather button:hover{background:#e3f1eb}
+.weather button[aria-pressed=true]{background:#103d40;color:white}
+.weather #motion-toggle{width:32px}
+.welcome{animation:none;width:51%}
+.welcome h1{font-size:clamp(47px,6vw,88px);line-height:1.02}
+.welcome h1 em{position:relative;white-space:nowrap}
+.welcome h1 svg{position:absolute;left:3%;top:91%;width:98%;fill:none;stroke:#ea6237;stroke-linecap:round;stroke-width:4;stroke-dasharray:650;animation:pen 1.05s .65s backwards}
+.welcome h1 span,.welcome h1 em{display:inline-block;animation:uncover .85s cubic-bezier(.16,.85,.3,1) backwards}
+.welcome h1 em{animation-delay:.16s}
+.welcome p{margin-top:28px;max-width:min(100%,390px);animation:enterDesk .7s .35s backwards}
+.launch,.welcome small{animation:enterDesk .6s .47s backwards}
+#chooseHome:hover svg{animation:liftIcon .6s}
+@keyframes liftIcon{45%{transform:translateY(-5px)}75%{transform:translateY(2px)}}
+@keyframes fan{from{transform:translateY(25%) rotate(-3deg);opacity:0}}
+@keyframes pressIn{from{transform:translate(20%,40%) rotate(18deg);opacity:0}}
+@keyframes pen{from{stroke-dashoffset:650}}
+@keyframes uncover{from{clip-path:inset(100% -10% -15%);transform:translateY(32px) rotate(4deg)}to{clip-path:inset(-15% -10% -15%)}}
+@media(min-width:761px) and (max-width:990px){.welcome{padding-left:20px}.welcome h1{font-size:5.8vw}.launch{gap:9px}.weather button{padding:8px 9px}}
+@media(max-width:760px){
+ #dropHome{display:flex;flex-direction:column;min-height:auto;padding-bottom:20px}
+ .welcome{width:100%;order:-1}.welcome h1{font-size:clamp(37px,10.7vw,66px)}
+ .welcome p{margin-top:19px}
+ #dropHome .artwork{position:relative;inset:auto;translate:none;width:min(79%,420px);margin:12% auto 8%}
+ .weather{position:static;transform:none}.weather button{padding:8px 10px}
+ .inscription span+span{font-size:8px}
+}
+@media(max-width:375px){.weather button{font-size:11px;padding:8px 7px}.launch{flex-wrap:wrap}}
+.desk-card a{overflow:hidden;position:relative}
+.desk-card a:after{content:"↗";display:grid;place-items:center;position:absolute;right:19px;bottom:15px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:white;transform:translate(-10px,15px);opacity:0;transition:.3s}
+.desk-card a:is(:hover,:focus-visible):after{opacity:1;transform:none}
+.desk-card p{padding-right:23px}
+.desk-card a:hover{background:radial-gradient(circle at var(--mx,20%) var(--my,20%),var(--t),transparent 82%),white}
+.desk-card .stamp{box-shadow:0 2px 2px #17362912,inset 0 1px 0 #ffffffa0}
+.desk-card:hover .stamp{transform:translateY(-4px) rotate(10deg) scale(1.12);box-shadow:-4px 5px white,-7px 8px var(--t)}
+.desk-card button[aria-pressed=true]{animation:popStar .45s}
+@keyframes popStar{50%{transform:rotate(25deg) scale(1.4)}}
+#toolViews .dropzone:hover .drop-icon-wrap{animation:liftIcon .62s}
+.tool-view.active .pro-preview-stage{animation:enterDesk .42s ease-out backwards}
+.tool-view.active .pro-inspector{animation:enterDesk .48s .09s ease-out backwards}
+.tool-view .next-step:not(:empty){animation:enterDesk .5s backwards}
+@media(prefers-reduced-motion:reduce){#dropHome *,#dropHome .artwork:before,#dropHome .artwork:after{animation:none!important;transition:none!important}}

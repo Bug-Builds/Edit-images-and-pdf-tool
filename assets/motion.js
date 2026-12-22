@@ -7,11 +7,43 @@
  };
  setMotion(reduced);
  $('#motion-toggle').onclick=()=>setMotion(!document.body.classList.contains('paused'));
- $('#sun').onclick=()=>{
-  const dusk=document.body.classList.toggle('dusk');
-  $('#sun').textContent=dusk?'☀ Daylight':'☼ Sunset';
-  $('#sun').setAttribute('aria-pressed',String(dusk));
- };
+ const hero=$('#dropHome'), art=hero.querySelector('.artwork');
+ const effects=['originalPrint','cropPrint','monoPrint','sun'].map(id=>$('#'+id));
+ let current=0, manual=false;
+ function preview(i){
+   current=i;
+   effects.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+   hero.classList.toggle('crop-print',i===1);
+   hero.classList.toggle('mono-print',i===2);
+   document.body.classList.toggle('dusk',i===3);
+   hero.querySelector('.inscription span:last-child').textContent='PS  /  0'+(i+1);
+ }
+ effects.forEach((btn,i)=>btn.onclick=()=>{manual=true;preview(i)});
+ const paused=()=>document.body.classList.contains('paused');
+ const resetTilt=()=>{art.style.removeProperty('--pitch');art.style.removeProperty('--yaw')};
+ hero.addEventListener('pointerleave',resetTilt);
+ $('#motion-toggle').addEventListener('click',resetTilt);
+ hero.addEventListener('pointermove',e=>{
+   if(paused()||e.pointerType!=='mouse')return;
+   const r=hero.getBoundingClientRect();
+   art.style.setProperty('--pitch',(0.5-(e.clientY-r.top)/r.height)*9+'deg');
+   art.style.setProperty('--yaw',((e.clientX-r.left)/r.width-.5)*13+'deg');
+ });
+ if(window.IntersectionObserver){
+   let visible=false;
+   new window.IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.3}).observe(hero);
+   const cycle=setInterval(()=>{
+     if(manual){clearInterval(cycle);return}
+     if(visible&&!paused()&&!document.hidden&&!hero.querySelector('.weather:focus-within,.weather:hover'))preview((current+1)%4);
+   },4400);
+ }
+ $('#toolGrid').addEventListener('pointermove',e=>{
+   const a=e.target.closest('.desk-card a');
+   if(!a||paused()||e.pointerType!=='mouse')return;
+   const r=a.getBoundingClientRect();
+   a.style.setProperty('--mx',e.clientX-r.left+'px');
+   a.style.setProperty('--my',e.clientY-r.top+'px');
+ });
  window.addEventListener('load',()=>{$('.boot-line').hidden=true},{once:true});
  const timers=new WeakMap();
  function selected(view,files){

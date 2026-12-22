@@ -60,6 +60,7 @@
  <main class="bound">
   <section class="coast" id="dropHome" aria-label="Start with an image or PDF">
    <div class="artwork">
+    <div class="print"><div class="negative">
    <svg id="coastal" viewBox="0 0 900 540" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
    <defs>
     <linearGradient id="skyline" x2="0" y2="1"><stop stop-color="#88d4ed"/><stop offset=".56" stop-color="#fceccd"/><stop offset="1" stop-color="#fff0ce"/></linearGradient>
@@ -93,16 +94,18 @@
    <path d="M183 322C302 423 492 307 385 263c-76-32-68 75 26 36 90-37 58-122 145-165" fill="none" stroke="#234e65" stroke-width="2" stroke-dasharray="6 8" class="trail"/>
    <g class="plane"><path fill="#fffef5" d="m485 104 176-60-99 125-16-44Z"/><path fill="#c6d7e1" d="m546 125 115-81-99 125Z"/><path fill="#355276" d="M546 125l115-81-93 68-6 57z"/><path fill="#fff9e7" d="m568 112 93-68-52 99z"/><path d="m485 104 61 21L661 44z" fill="#fffefa"/></g>
    <g fill="none" stroke="#204656" stroke-width="2.4" stroke-linecap="round"><path d="M703 119q9 0 13 7 5-10 15-11m-5-14q6-1 10 4 5-8 11-8M529 223q8 1 11 7 4-7 13-8"/></g>
-   </svg></div>
+   </svg><div class="guides" aria-hidden="true"></div></div>
+    <div class="inscription"><span>Porto Sole</span><span>PS &nbsp; / &nbsp; 01</span></div></div>
+   </div>
    <div class="welcome">
     <div class="overline"><i></i> Local processing · No sign-up</div>
-    <h1>Less file work.<br><em>More freedom.</em></h1>
+    <h1><span>Less file work.</span><br><em>More freedom.<svg viewBox="0 0 350 23" aria-hidden="true"><path d="M4 18 Q120 -4 345 10 Q210 7 120 20"/></svg></em></h1>
     <p>Drop in photos or PDFs. We’ll show you what you can do with them, from quick edits to whole batches.</p>
     <div class="launch"><button id="chooseHome"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Choose files</button><button class="browse" data-group="all">Browse tools ↓</button></div>
     <input type="file" accept="image/*,application/pdf" hidden multiple id="sourceFiles">
     <small>Drag &amp; drop or paste an image anywhere here</small>
    </div>
-   <div class="weather"><button id="sun" aria-pressed="false">☼ Sunset</button><button id="motion-toggle" aria-label="Pause animation">Ⅱ</button></div>
+   <div class="weather" role="group" aria-label="Preview effects on the postcard"><button id="originalPrint" aria-pressed="true">Original</button><button id="cropPrint" aria-pressed="false">Crop</button><button id="monoPrint" aria-pressed="false">B&amp;W</button><button id="sun" aria-pressed="false">Sunset</button><button id="motion-toggle" aria-label="Pause animation">Ⅱ</button></div>
   </section>
   <section id="handoff" hidden aria-label="Choose an action"><div><strong id="fileSummary"></strong><button id="unpick">Clear files ×</button></div><div id="suggest"></div><span id="handoffStatus" role="status"></span></section>
   <section id="library-section">
