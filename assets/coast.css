@@ -152,3 +152,34 @@ body.paused *,body.paused *:before,body.paused *:after{animation:none!important;
 @media(max-width:760px){.bar{gap:6px}.word{font-size:23px;gap:4px}.word svg{width:29px}.mast-end{gap:14px}#batch-link{padding:10px 13px;font-size:12px;gap:5px}.coast{display:block;padding-bottom:clamp(215px,55vw,330px);border-radius:22px;background:linear-gradient(150deg,#e2f3ee,#fff3d9)}.artwork{width:100%;inset:auto 0 0;height:auto;aspect-ratio:900/540;mask-image:linear-gradient(transparent,black 28%)}.welcome{width:100%;padding:32px 25px 0}.welcome h1{font-size:clamp(46px,10vw,65px);margin:18px 0 14px}.welcome p{max-width:480px}.weather{bottom:12px;right:12px}.overline{font-size:10px}.launch{margin:20px 0 12px;gap:17px}.launch button{font-size:13px}.welcome small{font-size:11px}#chooseHome{font-size:14px}.browse-head{flex-direction:column;align-items:stretch;gap:16px}.find{width:100%}#filters{gap:5px;padding:16px 0}#filters button{padding:8px 11px;font-size:12px}#toolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desk-card a{padding:16px}.desk-card p{font-size:13px}.desk-card button{font-size:20px;right:5px;top:6px}.desk-card h3{font-size:18px;margin:20px 0 7px}.stamp{width:42px;height:42px;border-radius:12px}.stamp svg{width:22px;height:22px}#library-section{padding:30px 0}.pro-workbar .pro-rail{overflow:auto}#toolViews .pro-rail-button{padding:0 9px;white-space:nowrap}#toolViews .pro-rail-button span{font-size:11px}#toolViews .pro-rail-button svg,#toolViews .pro-header .card-icon{display:none}#toolViews .pro-header .back-btn{font-size:12px;padding:0 10px}#toolViews .pro-header-main{gap:12px}#toolViews .results-section{padding:10px}.footer-cols{gap:24px}}
 @media(max-width:374px){#batch-link span{display:none}.bar .word{font-size:20px}.welcome{padding:25px 15px 0}.welcome h1{font-size:42px}.launch{gap:10px}.desk-card h3{font-size:16px}.desk-card p{font-size:12px}.desk-card a{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Courier manifest preview */
+#mc-drop{width:100%;font:inherit}
+#mc-drop :is(.drop-title,.drop-sub){display:block}
+#mc-status:not(:empty){margin-top:16px;color:var(--ink2);font-size:14px;overflow-wrap:anywhere}
+#mc-options-card label{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px;cursor:pointer}
+#mc-options-card input{width:17px;height:17px;accent-color:var(--accent)}
+#mc-out{padding:18px;max-width:100%;overflow:hidden}
+#mc-out .sheet+.sheet{margin-top:24px}
+#mc-out h2{font:normal 23px var(--serif);margin:0 0 14px;overflow-wrap:anywhere}
+#mc-out .wrap{overflow-x:auto}
+#mc-out table{min-width:1080px;color:var(--ink);font-size:12px}
+:is(#mc-out,#mc-paper) table{width:100%;border-collapse:collapse;table-layout:fixed}
+:is(#mc-out,#mc-paper) :is(th,td){border:1px solid var(--line);padding:8px 5px;text-align:left;overflow-wrap:anywhere}
+:is(#mc-out,#mc-paper) :is(th,tfoot td){background:var(--accent-soft);font-weight:bold}
+:is(#mc-out,#mc-paper) .n{text-align:right;font-variant-numeric:tabular-nums}
+:is(#mc-out,#mc-paper) .bc svg{display:block;width:100%;height:26px}
+@media print{
+ @page manifest{size:A4;margin:8mm}
+ body:has(>#mc-paper){background:white!important;margin:0;padding:0;overflow:visible}
+ body:has(>#mc-paper)>:not(#mc-paper){display:none!important}
+ #mc-paper{page:manifest;color:black;font:8pt Arial,sans-serif;--line:#777;--accent-soft:#eee}
+ #mc-paper h2{font:bold 10pt Arial;margin:0 0 3mm}
+ #mc-paper .sheet+.sheet{break-before:page}
+ #mc-paper tr{break-inside:avoid}
+ #mc-paper tfoot{display:table-row-group}
+ #mc-paper :is(th,td){padding:2px}
+ #mc-paper th{font-size:7pt}
+ #mc-paper td{height:8mm}
+ #mc-paper .bc svg{height:6mm}
+}

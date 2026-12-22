@@ -2,7 +2,7 @@
 (function(){
  const preferred=['batch','removebg','compress','mergePdf','resize','nykaaPdf','awb','editPdf','crop','pdfToJpg','imgToPdf','upscale'];
  const all=Array.from(new Set([...preferred,...Object.keys(CARD_META)]));
- const filter={images:all.filter(k=>!['pdf','seller'].includes(CARD_META[k].category)),pdf:CARD_ORDER_PDF,seller:['nykaaPdf','awb','batch','removebg','watermark','qrcode']};
+ const filter={images:all.filter(k=>!['pdf','seller'].includes(CARD_META[k].category)),pdf:CARD_ORDER_PDF,seller:['nykaaPdf','manifest','awb','batch','removebg','watermark','qrcode']};
  function read(k){try{let a=JSON.parse(localStorage.getItem('proofsheet-'+k+'-tools'));if(Array.isArray(a))return a.filter(x=>all.includes(x))}catch{}return []}
  function write(k,a){try{localStorage.setItem('proofsheet-'+k+'-tools',JSON.stringify(a))}catch{}}
  let saved=read('saved'),recent=read('recent'),group='all';
@@ -79,7 +79,7 @@
 })();
 function compatibleTools(files){
  if(!files.length)return [];
- if(files.every(f=>f.type==='application/pdf'))return files.length>1?['mergePdf']:['organizePdf','compressPdf','splitPdf','pdfToJpg','nykaaPdf','signPdf'];
+ if(files.every(f=>f.type==='application/pdf'))return files.length>1?['mergePdf','manifest']:['organizePdf','manifest','compressPdf','splitPdf','pdfToJpg','nykaaPdf','signPdf'];
  if(!files.every(f=>f.type.startsWith('image/')))return [];
  const tools=['batch','resize','compress','removebg','watermark'];
  if(files.length===1)tools.push('photoeditor','palette');

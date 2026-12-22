@@ -15,13 +15,24 @@ const routes={
     ],
     "tip": "Add your photos, select a preset, and set the longest side, format and filename prefix. Smaller images keep their original dimensions. Save settings for next time or run the batch and download the results."
   },
+  "manifest": {
+    "title": "Manifest Compactor Online | Proofsheet",
+    "slug": "manifest-compactor",
+    "desc": "Turn courier manifest PDFs into compact shipment lists with optional barcodes and no product descriptions. Free browser tool. No sign-up required.",
+    "related": [
+      "awb",
+      "nykaaPdf",
+      "mergePdf"
+    ],
+    "tip": "Choose one or more text-based courier PDFs in the Delhivery or Shadowfax layout. Check shipment counts, amounts and barcodes against the originals before printing. Scanned pages cannot be read."
+  },
   "awb": {
     "title": "Duplicate AWB Checker Online | Proofsheet",
     "slug": "duplicate-awb-checker",
     "desc": "Check a list of shipment tracking numbers for duplicates and export unique AWBs. Free browser tool. No sign-up required.",
     "related": [
+      "manifest",
       "nykaaPdf",
-      "organizePdf",
       "qrcode"
     ],
     "tip": "Paste one tracking number per line. Review the repeated line numbers and correct invalid rows before saving a deduplicated text file."
@@ -328,8 +339,8 @@ const routes={
     "slug": "nykaa-label-cleaner",
     "desc": "Removes Nykaa shipping invoices and moves orders with 2 or more of the same product to the end. Free browser tool. No sign-up required.",
     "related": [
+      "manifest",
       "awb",
-      "cropPdf",
       "organizePdf"
     ],
     "tip": "Use a text-based Nykaa PDF. Compare the original page numbers with the proposed output, especially flagged quantities, then preview the cleaned PDF before printing."
@@ -347,6 +358,7 @@ const routes={
   }
 };
 const dependencies={
+  "JsBarcode": "https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js",
   "JSZip": "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
   "html2canvas": "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
   "PDFLib": "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",

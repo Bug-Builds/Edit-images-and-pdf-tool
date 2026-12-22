@@ -25,6 +25,7 @@ function dimsForFormat(f){ return f==='jpeg'?'jpg':f; }
 /* ---- CARD METADATA ---- */
 var CARD_META = {
   batch:{title:'Batch Studio',icon:'ic-organize',kind:'generic',category:'optimize',desc:'Resize, convert and rename photos in one pass. Save your settings for next time.'},
+  manifest: {title:'Manifest Compactor',icon:'ic-doc',category:'seller',kind:'custom',desc:'Turn courier manifest PDFs into compact shipment lists with optional barcodes and no product descriptions.'},
   awb: {title:'Duplicate AWB Checker',icon:'ic-check',category:'seller',kind:'custom',desc:'Check a list of shipment tracking numbers for duplicates and export unique AWBs.'},
   compress:       { title:'Compress Image',    icon:'ic-compress',  category:'optimize', kind:'generic', desc:'Shrink JPG, PNG and WEBP files down while keeping them looking sharp — pick a target size and let it find the best quality.' },
   resize:         { title:'Resize Image',      icon:'ic-resize',    category:'edit',     kind:'generic', desc:'Set exact pixel dimensions or scale by percentage, in bulk, with the aspect ratio locked or free.' },
@@ -58,7 +59,7 @@ var CARD_META = {
 };
 
 var CARD_ORDER_IMG = ['compress','resize','crop','convertToJpg','convertFromJpg','rotate','watermark','removebg','meme','photoeditor','blur','html2img','upscale','qrcode','palette'];
-var CARD_ORDER_PDF = ['nykaaPdf','mergePdf','imgToPdf','organizePdf','splitPdf','rotatePdf','pdfToJpg','watermarkPdf','signPdf','editPdf','pageNumbersPdf','redactPdf','cropPdf','compressPdf'];
+var CARD_ORDER_PDF = ['nykaaPdf','manifest','mergePdf','imgToPdf','organizePdf','splitPdf','rotatePdf','pdfToJpg','watermarkPdf','signPdf','editPdf','pageNumbersPdf','redactPdf','cropPdf','compressPdf'];
 var currentMode = 'image';
 
 function headerHtml(meta){ return '<div class="card-icon"><svg><use href="#'+meta.icon+'"></use></svg></div><div><h2>'+esc(meta.title)+'</h2><p>'+esc(meta.desc)+'</p></div>'; }

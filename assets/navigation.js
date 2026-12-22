@@ -24,7 +24,7 @@ function dependency(name){
 function prepareView(key){
   const view=document.getElementById('view-'+key);
   if(key==='qrcode'&&!view.dataset.qrStarted){view.dataset.qrStarted='1';initQrTool()}
-  const needed=CARD_META[key].category==='pdf'?['pdfjsLib','PDFLib']:key==='html2img'?['html2canvas']:[];
+  const needed=key==='manifest'?['pdfjsLib','JsBarcode']:CARD_META[key].category==='pdf'?['pdfjsLib','PDFLib']:key==='html2img'?['html2canvas']:[];
   if(!needed.length||view.dataset.ready)return;
   const shell=view.querySelector('.pro-shell');
   if(!shell)return;

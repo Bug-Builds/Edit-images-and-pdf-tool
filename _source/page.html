@@ -822,6 +822,30 @@
 <label id="nk-review" hidden><input type="checkbox" id="nk-confirm"> I reviewed the flagged pages against the original.</label></div></div></div>
   </div>
 
+<div class="tool-view" id="view-manifest">
+  <button type="button" class="back-btn" onclick="backToHub()">← All tools</button>
+  <div class="tool-header" data-key="manifest"></div>
+  <section class="wcard"><div class="wcard-header"><span class="dot"></span>Courier manifests</div>
+    <div class="wcard-body">
+      <button class="dropzone" id="mc-drop">
+        <span class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></span>
+        <span class="drop-title">Drop manifest PDFs here, or click to browse</span>
+        <span class="drop-sub">Select one or more text-based PDFs. A new selection replaces the current list.</span>
+      </button>
+      <input class="file-input" id="mc-file" type="file" accept="application/pdf,.pdf" multiple>
+      <div role="status" id="mc-status"></div>
+    </div>
+  </section>
+  <section class="wcard" id="mc-options-card"><div class="wcard-header"><span class="dot"></span>Include columns</div>
+    <div class="wcard-body">
+      <label><input type="checkbox" id="mc-oBc" checked> Barcode</label>
+      <label><input type="checkbox" id="mc-oWt" checked> Weight (gm)</label>
+      <label><input type="checkbox" id="mc-oDec" checked> Declared value</label>
+    </div>
+  </section>
+  <div class="action-row"><button class="btn-primary" id="mc-print" disabled>Print or save as PDF</button></div>
+  <div class="results-section" id="mc-out" hidden></div>
+</div>
 <div class="tool-view" id="view-awb">
   <button type="button" class="back-btn" onclick="backToHub()">← All tools</button>
   <div class="tool-header" data-key="awb"></div>
@@ -845,6 +869,7 @@
 <script src="@ROOT@assets/studio.js"></script>
 <script src="@ROOT@assets/editor.js"></script>
 <script src="@ROOT@assets/seller.js"></script>
+<script src="@ROOT@assets/manifest.js"></script>
 <script src="@ROOT@assets/motion.js"></script>
 <script src="@ROOT@assets/navigation.js"></script>
 </body>

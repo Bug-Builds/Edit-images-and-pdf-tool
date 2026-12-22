@@ -118,7 +118,7 @@
    <div id="toolGrid"></div><div id="searchEmpty" hidden><p></p><button data-group="all">See all tools</button></div>
   </section>
  </main>
-  <details class="catalog"><summary>All 31 tools</summary><div><a data-route="batch" href="../batch-studio/">Batch Studio</a><a data-route="awb" href="../duplicate-awb-checker/">Duplicate AWB Checker</a><a data-route="compress" href="../compress-image/">Compress Image</a><a data-route="resize" href="../resize-image/">Resize Image</a><a data-route="crop" href="../crop-image/">Crop Image</a><a data-route="convertToJpg" href="../convert-to-jpg/">Convert to JPG</a><a data-route="convertFromJpg" href="../convert-from-jpg/">Convert from JPG</a><a data-route="rotate" href="../rotate-image/">Rotate Image</a><a data-route="watermark" href="../watermark-image/">Watermark Image</a><a data-route="meme" href="../meme-generator/">Meme Generator</a><a data-route="photoeditor" href="../photo-editor/">Photo Editor</a><a data-route="blur" href="../blur-face/">Blur Face</a><a data-route="html2img" href="../html-to-image/">HTML to Image</a><a data-route="removebg" href="../remove-background/">Remove Background</a><a data-route="upscale" href="../upscale-image/">Upscale Image</a><a data-route="qrcode" href="../qr-code-generator/">QR Code Generator</a><a data-route="palette" href="../color-palette/">Color Palette</a><a data-route="mergePdf" href="../merge-pdf/">Merge PDFs</a><a data-route="imgToPdf" href="../images-to-pdf/">Images to PDF</a><a data-route="splitPdf" href="../split-pdf/">Split PDF</a><a data-route="rotatePdf" href="../rotate-pdf/">Rotate PDF</a><a data-route="pdfToJpg" href="../pdf-to-jpg/">PDF to JPG</a><a data-route="watermarkPdf" href="../watermark-pdf/">Watermark PDF</a><a data-route="cropPdf" href="../crop-pdf/">Crop PDF</a><a data-route="compressPdf" href="../compress-pdf/">Compress PDF</a><a data-route="organizePdf" href="../organize-pdf/">Organize PDF</a><a data-route="signPdf" href="../sign-pdf/">Sign PDF</a><a data-route="pageNumbersPdf" href="../pdf-page-numbers/">Page Numbers</a><a data-route="redactPdf" href="../redact-pdf/">Redact PDF</a><a data-route="nykaaPdf" href="../nykaa-label-cleaner/">Nykaa Label Cleaner</a><a data-route="editPdf" href="../edit-pdf/">Edit PDF</a></div></details>
+  <details class="catalog"><summary>All 32 tools</summary><div><a data-route="batch" href="../batch-studio/">Batch Studio</a><a data-route="manifest" href="../manifest-compactor/">Manifest Compactor</a><a data-route="awb" href="../duplicate-awb-checker/">Duplicate AWB Checker</a><a data-route="compress" href="../compress-image/">Compress Image</a><a data-route="resize" href="../resize-image/">Resize Image</a><a data-route="crop" href="../crop-image/">Crop Image</a><a data-route="convertToJpg" href="../convert-to-jpg/">Convert to JPG</a><a data-route="convertFromJpg" href="../convert-from-jpg/">Convert from JPG</a><a data-route="rotate" href="../rotate-image/">Rotate Image</a><a data-route="watermark" href="../watermark-image/">Watermark Image</a><a data-route="meme" href="../meme-generator/">Meme Generator</a><a data-route="photoeditor" href="../photo-editor/">Photo Editor</a><a data-route="blur" href="../blur-face/">Blur Face</a><a data-route="html2img" href="../html-to-image/">HTML to Image</a><a data-route="removebg" href="../remove-background/">Remove Background</a><a data-route="upscale" href="../upscale-image/">Upscale Image</a><a data-route="qrcode" href="../qr-code-generator/">QR Code Generator</a><a data-route="palette" href="../color-palette/">Color Palette</a><a data-route="mergePdf" href="../merge-pdf/">Merge PDFs</a><a data-route="imgToPdf" href="../images-to-pdf/">Images to PDF</a><a data-route="splitPdf" href="../split-pdf/">Split PDF</a><a data-route="rotatePdf" href="../rotate-pdf/">Rotate PDF</a><a data-route="pdfToJpg" href="../pdf-to-jpg/">PDF to JPG</a><a data-route="watermarkPdf" href="../watermark-pdf/">Watermark PDF</a><a data-route="cropPdf" href="../crop-pdf/">Crop PDF</a><a data-route="compressPdf" href="../compress-pdf/">Compress PDF</a><a data-route="organizePdf" href="../organize-pdf/">Organize PDF</a><a data-route="signPdf" href="../sign-pdf/">Sign PDF</a><a data-route="pageNumbersPdf" href="../pdf-page-numbers/">Page Numbers</a><a data-route="redactPdf" href="../redact-pdf/">Redact PDF</a><a data-route="nykaaPdf" href="../nykaa-label-cleaner/">Nykaa Label Cleaner</a><a data-route="editPdf" href="../edit-pdf/">Edit PDF</a></div></details>
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -829,6 +829,30 @@
 <label id="nk-review" hidden><input type="checkbox" id="nk-confirm"> I reviewed the flagged pages against the original.</label></div></div></div>
   </div>
 
+<div class="tool-view" id="view-manifest">
+  <button type="button" class="back-btn" onclick="backToHub()">← All tools</button>
+  <div class="tool-header" data-key="manifest"></div>
+  <section class="wcard"><div class="wcard-header"><span class="dot"></span>Courier manifests</div>
+    <div class="wcard-body">
+      <button class="dropzone" id="mc-drop">
+        <span class="drop-icon-wrap"><svg width="22" height="22"><use href="#ic-upload"></use></svg></span>
+        <span class="drop-title">Drop manifest PDFs here, or click to browse</span>
+        <span class="drop-sub">Select one or more text-based PDFs. A new selection replaces the current list.</span>
+      </button>
+      <input class="file-input" id="mc-file" type="file" accept="application/pdf,.pdf" multiple>
+      <div role="status" id="mc-status"></div>
+    </div>
+  </section>
+  <section class="wcard" id="mc-options-card"><div class="wcard-header"><span class="dot"></span>Include columns</div>
+    <div class="wcard-body">
+      <label><input type="checkbox" id="mc-oBc" checked> Barcode</label>
+      <label><input type="checkbox" id="mc-oWt" checked> Weight (gm)</label>
+      <label><input type="checkbox" id="mc-oDec" checked> Declared value</label>
+    </div>
+  </section>
+  <div class="action-row"><button class="btn-primary" id="mc-print" disabled>Print or save as PDF</button></div>
+  <div class="results-section" id="mc-out" hidden></div>
+</div>
 <div class="tool-view" id="view-awb">
   <button type="button" class="back-btn" onclick="backToHub()">← All tools</button>
   <div class="tool-header" data-key="awb"></div>
@@ -852,6 +876,7 @@
 <script src="../assets/studio.js"></script>
 <script src="../assets/editor.js"></script>
 <script src="../assets/seller.js"></script>
+<script src="../assets/manifest.js"></script>
 <script src="../assets/motion.js"></script>
 <script src="../assets/navigation.js"></script>
 </body>
